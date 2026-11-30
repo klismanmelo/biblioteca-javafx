@@ -47,11 +47,6 @@
                            styleClass="search-field"
                            HBox.hgrow="ALWAYS"/>
 
-                <ComboBox fx:id="genreFilter"
-                          promptText="Gênero"
-                          styleClass="filter-combo"
-                          prefWidth="170"/>
-
                 <ComboBox fx:id="statusFilter"
                           promptText="Status"
                           styleClass="filter-combo"
@@ -74,27 +69,6 @@
                           prefColumns="3"
                           alignment="TOP_LEFT"
                           styleClass="books-grid">
-
-                    <!-- Card modelo: remova depois e gere dinamicamente no controller -->
-                    <VBox styleClass="book-card" prefWidth="250" spacing="12">
-                        <StackPane styleClass="book-cover">
-                            <Label text="✦" styleClass="book-cover-icon"/>
-                        </StackPane>
-
-                        <VBox spacing="4">
-                            <Label text="Dom Casmurro"
-                                   styleClass="book-title"
-                                   wrapText="true"/>
-                            <Label text="Machado de Assis"
-                                   styleClass="book-author"/>
-                        </VBox>
-
-                        <HBox alignment="CENTER_LEFT" spacing="8">
-                            <Label text="ROMANCE" styleClass="book-genre"/>
-                            <Region HBox.hgrow="ALWAYS"/>
-                            <Label text="Disponível" styleClass="book-status"/>
-                        </HBox>
-                    </VBox>
 
                 </TilePane>
 

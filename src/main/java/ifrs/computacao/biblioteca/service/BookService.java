@@ -113,4 +113,11 @@ public class BookService {
 
         return isbn.replaceAll("[\\s-]", "");
     }
+
+    /**
+     * Lista todos os livros cadastrados, ordenados por título.
+     */
+    public List<Book> listBooks() {
+        return bookRepository.findAll();
+    }
 }

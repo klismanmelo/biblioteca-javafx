@@ -111,7 +111,9 @@ public class BookRepository {
 
         try {
             return em.createQuery(
-                    "SELECT DISTINCT b FROM Book b ORDER BY b.title ASC",
+                    "SELECT DISTINCT b FROM Book b " +
+                            "LEFT JOIN FETCH b.authors " +
+                            "ORDER BY b.title ASC",
                     Book.class).getResultList();
 
         } finally {
@@ -126,6 +128,7 @@ public class BookRepository {
         try {
             return em.createQuery(
                     "SELECT DISTINCT b FROM Book b " +
+                            "LEFT JOIN FETCH b.authors " +
                             "WHERE LOWER(b.title) LIKE LOWER(:title) " +
                             "ORDER BY b.title ASC",
                     Book.class)
@@ -144,6 +147,7 @@ public class BookRepository {
         try {
             return em.createQuery(
                     "SELECT DISTINCT b FROM Book b " +
+                            "LEFT JOIN FETCH b.authors " +
                             "WHERE b.status = :status " +
                             "ORDER BY b.title ASC",
                     Book.class)

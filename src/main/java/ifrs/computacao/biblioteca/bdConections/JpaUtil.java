@@ -25,4 +25,18 @@ public final class JpaUtil {
             FACTORY.close();
         }
     }
+
+    /**
+     * Força a inicialização do Hibernate e a primeira conexão com o banco.
+     * Deve ser chamado em uma thread de fundo ao iniciar a aplicação.
+     */
+    public static void warmUp() {
+        EntityManager em = FACTORY.createEntityManager();
+        try {
+            // Executa uma query simples para abrir a conexão e preparar o Hibernate
+            em.createQuery("SELECT COUNT(b) FROM Book b", Long.class).getSingleResult();
+        } finally {
+            em.close();
+        }
+    }
 }

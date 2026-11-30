@@ -1,4 +1,3 @@
-
 package ifrs.computacao.biblioteca;
 
 import ifrs.computacao.biblioteca.bdConections.JpaUtil;
@@ -15,8 +14,18 @@ public class App extends Application {
 
         stage.setTitle("Minha Biblioteca Pessoal");
 
-        NavigationController navigationController = new NavigationController(stage);
+        // Esquenta o banco em paralelo, sem travar a abertura da janela
+        Thread warmUp = new Thread(() -> {
+            try {
+                JpaUtil.warmUp();
+            } catch (RuntimeException e) {
+                e.printStackTrace();
+            }
+        }, "db-warmup");
+        warmUp.setDaemon(true);
+        warmUp.start();
 
+        NavigationController navigationController = new NavigationController(stage);
         navigationController.navigateTo(Page.WELCOME);
 
         stage.show();
@@ -26,5 +35,4 @@ public class App extends Application {
     public void stop() {
         JpaUtil.fechar();
     }
-
 }
