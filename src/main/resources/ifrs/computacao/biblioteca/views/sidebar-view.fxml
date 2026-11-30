@@ -40,11 +40,11 @@
                 styleClass="sidebar-button"
                 onAction="#onWelcomeClick"/>
 
-        <Button fx:id="bookDetailsButton"
+        <Button fx:id="bookLibraryButton"
                 text="Minha biblioteca"
                 maxWidth="Infinity"
                 styleClass="sidebar-button"
-                onAction="#onBookDetailsClick"/>
+                onAction="#onBookLibraryClick"/>
 
         <Button fx:id="bookFormButton"
                 text="Adicionar livro"

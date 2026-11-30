@@ -19,7 +19,7 @@ public class SidebarController implements NavigableController {
     @FXML
     private Button bookFormButton;
     @FXML
-    private Button bookDetailsButton;
+    private Button bookLibraryButton;
 
     private final Map<Page, Button> buttons = new EnumMap<>(Page.class);
 
@@ -27,7 +27,7 @@ public class SidebarController implements NavigableController {
     private void initialize() {
         buttons.put(Page.WELCOME, welcomeButton);
         buttons.put(Page.BOOK_FORM, bookFormButton);
-        buttons.put(Page.BOOK_DETAILS, bookDetailsButton);
+        buttons.put(Page.BOOK_LIBRARY, bookLibraryButton);
     }
 
     @Override
@@ -46,8 +46,8 @@ public class SidebarController implements NavigableController {
     }
 
     @FXML
-    private void onBookDetailsClick() {
-        navigationController.navigateTo(Page.BOOK_DETAILS);
+    private void onBookLibraryClick() {
+        navigationController.navigateTo(Page.BOOK_LIBRARY);
     }
 
     /** Destaca o botão da página ativa. */

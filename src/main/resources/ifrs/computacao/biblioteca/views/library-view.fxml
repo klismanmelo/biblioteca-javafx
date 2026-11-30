@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ifrs.computacao.biblioteca.controller.LibraryController"
+            prefWidth="980"
+            prefHeight="760"
+            stylesheets="@styles/Library.css"
+            styleClass="library-root">
+
+    <!-- ================= CABEÇALHO ================= -->
+    <top>
+        <VBox spacing="20" styleClass="library-header">
+
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="MEU ACERVO" styleClass="library-eyebrow"/>
+                    <Label text="Sua biblioteca" styleClass="library-title"/>
+                    <Label fx:id="totalBooksLabel"
+                           text="0 livros cadastrados"
+                           styleClass="library-subtitle"/>
+                </VBox>
+
+                <Button fx:id="addBookButton"
+                        text="+ Novo livro"
+                        styleClass="primary-button"
+                        onAction="#onAddBook"/>
+            </HBox>
+
+            <!-- Barra de busca e filtros -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <TextField fx:id="searchField"
+                           promptText="Buscar por título, autor ou ISBN..."
+                           styleClass="search-field"
+                           HBox.hgrow="ALWAYS"/>
+
+                <ComboBox fx:id="genreFilter"
+                          promptText="Gênero"
+                          styleClass="filter-combo"
+                          prefWidth="170"/>
+
+                <ComboBox fx:id="statusFilter"
+                          promptText="Status"
+                          styleClass="filter-combo"
+                          prefWidth="150"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ================= LISTAGEM ================= -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="library-scroll">
+
+            <StackPane styleClass="library-grid-wrapper">
+
+                <TilePane fx:id="booksContainer"
+                          hgap="22"
+                          vgap="22"
+                          prefColumns="3"
+                          alignment="TOP_LEFT"
+                          styleClass="books-grid">
+
+                    <!-- Card modelo: remova depois e gere dinamicamente no controller -->
+                    <VBox styleClass="book-card" prefWidth="250" spacing="12">
+                        <StackPane styleClass="book-cover">
+                            <Label text="✦" styleClass="book-cover-icon"/>
+                        </StackPane>
+
+                        <VBox spacing="4">
+                            <Label text="Dom Casmurro"
+                                   styleClass="book-title"
+                                   wrapText="true"/>
+                            <Label text="Machado de Assis"
+                                   styleClass="book-author"/>
+                        </VBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="ROMANCE" styleClass="book-genre"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label text="Disponível" styleClass="book-status"/>
+                        </HBox>
+                    </VBox>
+
+                </TilePane>
+
+                <!-- Estado vazio (controle a visibilidade pelo controller) -->
+                <VBox fx:id="emptyState"
+                      alignment="CENTER"
+                      spacing="8"
+                      visible="false"
+                      managed="false"
+                      styleClass="empty-state">
+                    <Label text="✦" styleClass="quote-decoration"/>
+                    <Label text="NENHUM LIVRO ENCONTRADO" styleClass="empty-title"/>
+                    <Label text="Cadastre seu primeiro livro ou ajuste os filtros da busca."
+                           styleClass="empty-text"
+                           textAlignment="CENTER"
+                           wrapText="true"/>
+                </VBox>
+
+            </StackPane>
+        </ScrollPane>
+    </center>
+
+    <padding>
+        <Insets top="40" right="50" bottom="40" left="50"/>
+    </padding>
+
+</BorderPane>
