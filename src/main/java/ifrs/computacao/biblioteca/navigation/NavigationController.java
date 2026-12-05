@@ -44,13 +44,6 @@ public class NavigationController {
 
             Scene scene = new Scene(shell, 1100, 750);
 
-            // CSS global (veja Passo 4)
-            URL css = App.class.getResource(
-                    "/ifrs/computacao/biblioteca/css/styles.css");
-            if (css != null) {
-                scene.getStylesheets().add(css.toExternalForm());
-            }
-
             stage.setScene(scene);
 
         } catch (IOException e) {
@@ -59,6 +52,13 @@ public class NavigationController {
     }
 
     public void navigateTo(Page page) {
+        navigateTo(page, null);
+    }
+
+    /**
+     * Abre uma página passando um dado para o controller (ex.: id do livro).
+     */
+    public void navigateTo(Page page, Object data) {
         try {
             URL resource = App.class.getResource(page.getPath());
 
@@ -74,13 +74,25 @@ public class NavigationController {
 
             if (controller instanceof NavigableController navigable) {
                 navigable.setNavigationController(this);
+                navigable.onNavigate(data);
             }
 
             shell.setCenter(root); // só o centro muda
-            sidebarController.setActivePage(page);
+            sidebarController.setActivePage(menuPageFor(page, data));
 
         } catch (IOException e) {
             throw new RuntimeException("Erro ao carregar a página: " + page, e);
         }
+    }
+
+    /** Item do menu que fica destacado para cada página. */
+    private Page menuPageFor(Page page, Object data) {
+        if (page == Page.BOOK_DETAILS) {
+            return Page.BOOK_LIBRARY;
+        }
+        if (page == Page.BOOK_FORM && data != null) {
+            return Page.BOOK_LIBRARY; // edição de um livro
+        }
+        return page;
     }
 }

@@ -1,5 +1,7 @@
 package ifrs.computacao.biblioteca.bdConections;
 
+import ifrs.computacao.biblioteca.service.ServiceFactory;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -38,5 +40,8 @@ public final class JpaUtil {
         } finally {
             em.close();
         }
+
+        // Garante os autores iniciais (provisório)
+        ServiceFactory.createAuthorService().seedInitialAuthors();
     }
 }

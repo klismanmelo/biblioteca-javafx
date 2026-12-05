@@ -2,7 +2,10 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
@@ -11,8 +14,6 @@
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -31,243 +32,278 @@
     <!-- CABEÇALHO -->
     <top>
         <VBox spacing="5" styleClass="page-header">
-            <Label text="Adicionar livro" styleClass="page-title"/>
+            <Label fx:id="pageTitleLabel" text="Adicionar livro" styleClass="page-title"/>
             <Label text="Só o título é obrigatório. O resto pode ficar para depois."
                    styleClass="page-subtitle"/>
+
+            <!-- Erros de validação (controller mostra/esconde) -->
+            <VBox fx:id="errorBox"
+                  spacing="4"
+                  visible="false"
+                  managed="false"
+                  styleClass="error-box"/>
         </VBox>
     </top>
 
     <!-- CONTEÚDO PRINCIPAL -->
     <center>
-        <HBox spacing="14" styleClass="main-content">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll">
 
-            <!-- ÁREA DA CAPA -->
-            <VBox spacing="12"
-                  prefWidth="190"
-                  minWidth="170"
-                  styleClass="cover-card">
+            <HBox spacing="14" styleClass="main-content">
 
-                <StackPane prefHeight="220"
-                           maxHeight="220"
-                           styleClass="cover-placeholder">
+                <!-- ÁREA DA CAPA -->
+                <VBox spacing="12"
+                      prefWidth="190"
+                      minWidth="190"
+                      maxWidth="190"
+                      styleClass="cover-card">
 
-                    <VBox alignment="CENTER" spacing="8">
-                        <Label text="▧" styleClass="cover-icon"/>
-                        <Label text="Arraste a capa ou&#10;busque pelo ISBN"
-                               styleClass="cover-placeholder-text"
-                               textAlignment="CENTER"/>
-                    </VBox>
+                    <!-- A capa (CoverView) é criada pelo controller -->
+                    <StackPane fx:id="coverContainer" styleClass="cover-drop-area"/>
 
-                </StackPane>
+                    <Button fx:id="chooseCoverButton"
+                            text="Escolher capa"
+                            maxWidth="Infinity"
+                            onAction="#onChooseCover"
+                            styleClass="secondary-button"/>
 
-                <Button text="Escolher imagem"
-                        maxWidth="Infinity"
-                        styleClass="secondary-button"/>
+                    <Button fx:id="removeCoverButton"
+                            text="Remover capa"
+                            maxWidth="Infinity"
+                            onAction="#onRemoveCover"
+                            visible="false"
+                            managed="false"
+                            styleClass="link-button"/>
 
-                <Label text="Sem capa? Geramos uma capa tipográfica."
-                       wrapText="true"
-                       styleClass="helper-text"/>
+                    <Label text="Arraste uma imagem para a capa ou clique em Escolher imagem. JPG, PNG, GIF ou BMP até 10 MB. Sem imagem, usamos uma capa tipográfica."
+                           wrapText="true"
+                           styleClass="helper-text"/>
 
-            </VBox>
+                </VBox>
 
-            <!-- FORMULÁRIO -->
-            <VBox spacing="14" HBox.hgrow="ALWAYS">
+                <!-- FORMULÁRIO -->
+                <VBox spacing="14" HBox.hgrow="ALWAYS">
 
-                <!-- INFORMAÇÕES DO LIVRO -->
-                <VBox spacing="15" styleClass="form-card">
+                    <!-- INFORMAÇÕES DO LIVRO -->
+                    <VBox spacing="15" styleClass="form-card">
 
-                    <Label text="O livro" styleClass="section-title"/>
+                        <Label text="O livro" styleClass="section-title"/>
 
-                    <!-- TÍTULO E SUBTÍTULO -->
-                    <GridPane hgap="14" vgap="6">
+                        <!-- TÍTULO E SUBTÍTULO -->
+                        <GridPane hgap="14" vgap="6">
 
-                        <columnConstraints>
-                            <ColumnConstraints percentWidth="65"/>
-                            <ColumnConstraints percentWidth="35"/>
-                        </columnConstraints>
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="60"/>
+                                <ColumnConstraints percentWidth="40"/>
+                            </columnConstraints>
 
-                        <VBox spacing="6" GridPane.columnIndex="0">
-                            <Label text="TÍTULO *" styleClass="field-label"/>
-                            <TextField fx:id="titleField"
-                                       promptText="Título do livro"
-                                       styleClass="form-field"/>
-                        </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0">
+                                <Label text="TÍTULO *" styleClass="field-label"/>
+                                <TextField fx:id="titleField"
+                                           promptText="Título do livro"
+                                           styleClass="form-field"/>
+                            </VBox>
 
-                        <VBox spacing="6" GridPane.columnIndex="1">
-                            <Label text="SUBTÍTULO" styleClass="field-label"/>
-                            <TextField fx:id="subtitleField"
-                                       promptText="Subtítulo"
-                                       styleClass="form-field"/>
-                        </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1">
+                                <Label text="SUBTÍTULO" styleClass="field-label"/>
+                                <TextField fx:id="subtitleField"
+                                           promptText="Subtítulo"
+                                           styleClass="form-field"/>
+                            </VBox>
 
-                    </GridPane>
+                        </GridPane>
 
-                    <!-- AUTOR, EDITORA E ISBN -->
-                    <GridPane hgap="14" vgap="6">
-
-                        <columnConstraints>
-                            <ColumnConstraints percentWidth="48"/>
-                            <ColumnConstraints percentWidth="26"/>
-                            <ColumnConstraints percentWidth="26"/>
-                        </columnConstraints>
-
-                        <VBox spacing="6" GridPane.columnIndex="0">
+                        <!-- AUTORES -->
+                        <VBox spacing="6">
                             <Label text="AUTOR(ES)" styleClass="field-label"/>
-                            <TextField fx:id="authorField"
-                                       promptText="Nome do autor"
-                                       styleClass="form-field"/>
+
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <ComboBox fx:id="authorCombo"
+                                          editable="true"
+                                          promptText="Escolha um autor cadastrado ou digite um novo nome"
+                                          maxWidth="Infinity"
+                                          HBox.hgrow="ALWAYS"
+                                          styleClass="form-field, author-combo"/>
+
+                                <Button text="Adicionar"
+                                        onAction="#onAddAuthor"
+                                        styleClass="secondary-button"/>
+                            </HBox>
+
+                            <FlowPane fx:id="authorChips" hgap="6" vgap="6"/>
                         </VBox>
 
-                        <VBox spacing="6" GridPane.columnIndex="1">
-                            <Label text="EDITORA" styleClass="field-label"/>
-                            <TextField fx:id="publisherField"
-                                       promptText="Editora"
-                                       styleClass="form-field"/>
+                        <!-- EDITORA E ISBN -->
+                        <GridPane hgap="14" vgap="6">
+
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="55"/>
+                                <ColumnConstraints percentWidth="45"/>
+                            </columnConstraints>
+
+                            <VBox spacing="6" GridPane.columnIndex="0">
+                                <Label text="EDITORA" styleClass="field-label"/>
+                                <TextField fx:id="publisherField"
+                                           promptText="Editora"
+                                           styleClass="form-field"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.columnIndex="1">
+                                <Label text="ISBN" styleClass="field-label"/>
+                                <TextField fx:id="isbnField"
+                                           promptText="10 ou 13 dígitos (opcional)"
+                                           styleClass="form-field"/>
+                            </VBox>
+
+                        </GridPane>
+
+                        <!-- GÊNERO, IDIOMA, PÁGINAS E ANO -->
+                        <GridPane hgap="14" vgap="6">
+
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="30"/>
+                                <ColumnConstraints percentWidth="30"/>
+                                <ColumnConstraints percentWidth="20"/>
+                                <ColumnConstraints percentWidth="20"/>
+                            </columnConstraints>
+
+                            <VBox spacing="6" GridPane.columnIndex="0">
+                                <Label text="GÊNERO" styleClass="field-label"/>
+                                <TextField fx:id="genreField"
+                                           promptText="Ex: Romance"
+                                           styleClass="form-field"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.columnIndex="1">
+                                <Label text="IDIOMA" styleClass="field-label"/>
+                                <TextField fx:id="languageField"
+                                           text="Português"
+                                           styleClass="form-field"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.columnIndex="2">
+                                <Label text="PÁGINAS" styleClass="field-label"/>
+                                <TextField fx:id="pagesField"
+                                           promptText="Ex: 320"
+                                           styleClass="form-field"/>
+                            </VBox>
+
+                            <VBox spacing="6" GridPane.columnIndex="3">
+                                <Label text="ANO" styleClass="field-label"/>
+                                <TextField fx:id="yearField"
+                                           promptText="Ex: 2025"
+                                           styleClass="form-field"/>
+                            </VBox>
+
+                        </GridPane>
+
+                        <!-- SINOPSE -->
+                        <VBox spacing="6">
+                            <Label text="SINOPSE" styleClass="field-label"/>
+                            <TextArea fx:id="descriptionArea"
+                                      promptText="Do que trata o livro (opcional)"
+                                      wrapText="true"
+                                      prefRowCount="3"
+                                      styleClass="form-field, form-area"/>
                         </VBox>
 
-                        <VBox spacing="6" GridPane.columnIndex="2">
-                            <Label text="ISBN" styleClass="field-label"/>
-                            <TextField fx:id="isbnField"
-                                       promptText="Opcional"
-                                       styleClass="form-field"/>
-                        </VBox>
-
-                    </GridPane>
-
-                    <!-- GÊNERO, IDIOMA, PÁGINAS E ANO -->
-                    <GridPane hgap="14" vgap="6">
-
-                        <columnConstraints>
-                            <ColumnConstraints percentWidth="25"/>
-                            <ColumnConstraints percentWidth="25"/>
-                            <ColumnConstraints percentWidth="25"/>
-                            <ColumnConstraints percentWidth="25"/>
-                        </columnConstraints>
-
-                        <VBox spacing="6" GridPane.columnIndex="0">
-                            <Label text="GÊNERO" styleClass="field-label"/>
-                            <TextField fx:id="genreField"
-                                       promptText="Gênero"
-                                       styleClass="form-field"/>
-                        </VBox>
-
-                        <VBox spacing="6" GridPane.columnIndex="1">
-                            <Label text="IDIOMA" styleClass="field-label"/>
-                            <TextField fx:id="languageField"
-                                       text="Português"
-                                       styleClass="form-field"/>
-                        </VBox>
-
-                        <VBox spacing="6" GridPane.columnIndex="2">
-                            <Label text="PÁGINAS" styleClass="field-label"/>
-                            <TextField fx:id="pagesField"
-                                       promptText="Ex: 320"
-                                       styleClass="form-field"/>
-                        </VBox>
-
-                        <VBox spacing="6" GridPane.columnIndex="3">
-                            <Label text="ANO" styleClass="field-label"/>
-                            <TextField fx:id="yearField"
-                                       promptText="Ex: 2025"
-                                       styleClass="form-field"/>
-                        </VBox>
-
-                    </GridPane>
-
-                </VBox>
-
-                <!-- ORGANIZAÇÃO PESSOAL -->
-                <VBox spacing="14" styleClass="form-card">
-
-                    <Label text="Sua organização" styleClass="section-title"/>
-
-                    <VBox spacing="8">
-                        <Label text="STATUS" styleClass="field-label"/>
-
-                        <FlowPane hgap="8" vgap="8">
-
-                            <ToggleButton text="Quero comprar"
-                                          toggleGroup="$statusGroup"
-                                          styleClass="status-button"/>
-
-                            <ToggleButton text="Quero ler"
-                                          toggleGroup="$statusGroup"
-                                          selected="true"
-                                          styleClass="status-button"/>
-
-                            <ToggleButton text="Disponível"
-                                          toggleGroup="$statusGroup"
-                                          styleClass="status-button"/>
-
-                            <ToggleButton text="Lendo"
-                                          toggleGroup="$statusGroup"
-                                          styleClass="status-button"/>
-
-                            <ToggleButton text="Pausado"
-                                          toggleGroup="$statusGroup"
-                                          styleClass="status-button"/>
-
-                            <ToggleButton text="Concluído"
-                                          toggleGroup="$statusGroup"
-                                          styleClass="status-button"/>
-
-                            <ToggleButton text="Abandonado"
-                                          toggleGroup="$statusGroup"
-                                          styleClass="status-button"/>
-
-                        </FlowPane>
                     </VBox>
 
-                    <!-- PRIORIDADE, TAGS E AVALIAÇÃO -->
-                    <HBox spacing="14">
+                    <!-- ORGANIZAÇÃO PESSOAL -->
+                    <VBox spacing="14" styleClass="form-card">
 
-                        <VBox spacing="6" prefWidth="145">
-                            <Label text="PRIORIDADE" styleClass="field-label"/>
-                            <TextField fx:id="priorityField"
-                                       text="Média"
-                                       styleClass="form-field"/>
+                        <Label text="Sua organização" styleClass="section-title"/>
+
+                        <VBox spacing="8">
+                            <Label text="STATUS" styleClass="field-label"/>
+
+                            <FlowPane hgap="8" vgap="8">
+
+                                <ToggleButton text="Quero comprar" userData="WISHLIST"
+                                              toggleGroup="$statusGroup"
+                                              styleClass="status-button"/>
+
+                                <ToggleButton text="Quero ler" userData="TO_READ"
+                                              toggleGroup="$statusGroup"
+                                              selected="true"
+                                              styleClass="status-button"/>
+
+                                <ToggleButton text="Disponível" userData="AVAILABLE"
+                                              toggleGroup="$statusGroup"
+                                              styleClass="status-button"/>
+
+                                <ToggleButton text="Lendo" userData="READING"
+                                              toggleGroup="$statusGroup"
+                                              styleClass="status-button"/>
+
+                                <ToggleButton text="Pausado" userData="PAUSED"
+                                              toggleGroup="$statusGroup"
+                                              styleClass="status-button"/>
+
+                                <ToggleButton text="Concluído" userData="COMPLETED"
+                                              toggleGroup="$statusGroup"
+                                              styleClass="status-button"/>
+
+                                <ToggleButton text="Abandonado" userData="ABANDONED"
+                                              toggleGroup="$statusGroup"
+                                              styleClass="status-button"/>
+
+                            </FlowPane>
                         </VBox>
 
-                        <VBox spacing="6" HBox.hgrow="ALWAYS">
-                            <Label text="TAGS" styleClass="field-label"/>
-                            <TextField fx:id="tagsField"
-                                       promptText="+ adicionar tag"
-                                       styleClass="form-field"/>
-                        </VBox>
+                        <!-- PRIORIDADE, TAGS E AVALIAÇÃO -->
+                        <HBox spacing="14">
 
-                        <VBox spacing="6" prefWidth="150">
-                            <Label text="AVALIAÇÃO" styleClass="field-label"/>
-                            <TextField fx:id="ratingField"
-                                       promptText="☆☆☆☆☆"
-                                       styleClass="form-field"/>
-                        </VBox>
+                            <VBox spacing="6" prefWidth="140" minWidth="140">
+                                <Label text="PRIORIDADE" styleClass="field-label"/>
+                                <ComboBox fx:id="priorityCombo"
+                                          maxWidth="Infinity"
+                                          styleClass="form-field"/>
+                            </VBox>
 
-                    </HBox>
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="TAGS" styleClass="field-label"/>
+                                <TextField fx:id="tagsField"
+                                           promptText="Separe por vírgula. Ex: clássico, releitura"
+                                           styleClass="form-field"/>
+                            </VBox>
+
+                            <VBox spacing="6" prefWidth="160" minWidth="160">
+                                <Label text="AVALIAÇÃO" styleClass="field-label"/>
+                                <!-- Estrelas criadas pelo controller -->
+                                <HBox fx:id="ratingBox"
+                                      spacing="2"
+                                      alignment="CENTER_LEFT"
+                                      styleClass="rating-box"/>
+                            </VBox>
+
+                        </HBox>
+
+                    </VBox>
 
                 </VBox>
 
-            </VBox>
-
-        </HBox>
+            </HBox>
+        </ScrollPane>
     </center>
 
     <!-- RODAPÉ -->
     <bottom>
         <HBox spacing="12" alignment="CENTER" styleClass="form-footer">
 
-            <HBox alignment="CENTER_LEFT" spacing="5" HBox.hgrow="ALWAYS">
-                <Label text="Informações de aquisição"
-                       styleClass="acquisition-title"/>
-                <Label text="· data, local, preço, formato, observações"
-                       styleClass="acquisition-description"/>
-            </HBox>
+            <Label text="* campo obrigatório"
+                   HBox.hgrow="ALWAYS"
+                   maxWidth="Infinity"
+                   styleClass="acquisition-description"/>
 
-            <Button text="Cancelar"
+            <Button fx:id="cancelButton"
+                    text="Cancelar"
                     onAction="#onBackClick"
                     styleClass="secondary-button"
                     minWidth="100"/>
 
-            <Button text="Salvar na biblioteca"
+            <Button fx:id="saveButton"
+                    text="Salvar na biblioteca"
                     onAction="#onSaveBookClick"
                     styleClass="primary-button"
                     minWidth="160"/>

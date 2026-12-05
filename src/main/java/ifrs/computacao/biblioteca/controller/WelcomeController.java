@@ -28,7 +28,7 @@ public class WelcomeController implements NavigableController {
     @FXML
     private void onViewBooksClick() {
 
-        navigationController.navigateTo(Page.BOOK_DETAILS);
+        navigationController.navigateTo(Page.BOOK_LIBRARY);
 
     }
 }

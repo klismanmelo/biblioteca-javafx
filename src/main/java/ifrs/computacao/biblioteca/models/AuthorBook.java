@@ -8,11 +8,13 @@ import java.util.List;
 @Table(name = "authors")
 public class AuthorBook {
 
+    public static final int MAX_NAME = 150;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 150)
+    @Column(nullable = false, length = MAX_NAME)
     private String name;
 
     @Column(length = 100)

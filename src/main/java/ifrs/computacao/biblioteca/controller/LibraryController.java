@@ -1,26 +1,24 @@
 package ifrs.computacao.biblioteca.controller;
 
-import ifrs.computacao.biblioteca.bdConections.JpaUtil;
 import ifrs.computacao.biblioteca.models.AuthorBook;
 import ifrs.computacao.biblioteca.models.Book;
 import ifrs.computacao.biblioteca.models.BookStatus;
 import ifrs.computacao.biblioteca.navigation.NavigableController;
 import ifrs.computacao.biblioteca.navigation.NavigationController;
 import ifrs.computacao.biblioteca.navigation.Page;
-import ifrs.computacao.biblioteca.repository.BookRepository;
 import ifrs.computacao.biblioteca.service.BookService;
+import ifrs.computacao.biblioteca.service.ServiceFactory;
+import ifrs.computacao.biblioteca.util.CoverView;
+import ifrs.computacao.biblioteca.util.FxAsync;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 
@@ -36,8 +34,7 @@ public class LibraryController implements NavigableController {
 
     private NavigationController navigationController;
 
-    private final BookService bookService = new BookService(
-            new BookRepository(JpaUtil.getEntityManagerFactory()));
+    private final BookService bookService = ServiceFactory.createBookService();
 
     /**
      * Todos os livros carregados do banco; os filtros trabalham em cima dessa
@@ -95,14 +92,20 @@ public class LibraryController implements NavigableController {
         statusFilter.setValue(ALL);
     }
 
+    /** Carrega os livros em segundo plano para não travar a tela. */
     private void loadBooks() {
-        try {
-            allBooks = bookService.listBooks();
-        } catch (RuntimeException e) {
-            e.printStackTrace();
-            allBooks = new ArrayList<>();
-        }
-        applyFilters();
+        totalBooksLabel.setText("Carregando livros...");
+
+        FxAsync.run(bookService::listBooks,
+                books -> {
+                    allBooks = books;
+                    applyFilters();
+                },
+                error -> {
+                    allBooks = new ArrayList<>();
+                    applyFilters();
+                    totalBooksLabel.setText("Não foi possível carregar os livros.");
+                });
     }
 
     private void applyFilters() {
@@ -122,7 +125,9 @@ public class LibraryController implements NavigableController {
     }
 
     private boolean matches(Book book, String query) {
-        if (contains(book.getTitle(), query) || contains(book.getIsbn(), query)) {
+        if (contains(book.getTitle(), query) || contains(book.getSubtitle(), query)
+                || contains(book.getIsbn(), query) || contains(book.getGenre(), query)
+                || contains(book.getTags(), query)) {
             return true;
         }
         return book.getAuthors().stream().anyMatch(a -> contains(a.getName(), query));
@@ -153,10 +158,14 @@ public class LibraryController implements NavigableController {
         card.getStyleClass().add("book-card");
         card.setPrefWidth(250);
 
-        // Capa
-        StackPane cover = new StackPane();
+        // Capa (imagem ou capa tipográfica)
+        CoverView coverView = new CoverView(116, 170);
+        coverView.setTitle(book.getTitle());
+        coverView.setCoverSource(book.getCoverUrl());
+
+        HBox cover = new HBox(coverView);
+        cover.setAlignment(Pos.CENTER);
         cover.getStyleClass().add("book-cover");
-        cover.getChildren().add(createCoverContent(book));
 
         // Título e autores
         Label title = new Label(book.getTitle());
@@ -178,35 +187,16 @@ public class LibraryController implements NavigableController {
 
         Label status = new Label(statusLabel(book.getStatus()));
         status.getStyleClass().add("book-status");
+        status.setMinWidth(Region.USE_PREF_SIZE); // o status nunca é cortado
 
         HBox footer = new HBox(8, info, spacer, status);
         footer.setAlignment(Pos.CENTER_LEFT);
 
         card.getChildren().addAll(cover, texts, footer);
+
+        // Clicar no card abre os detalhes do livro
+        card.setOnMouseClicked(e -> navigationController.navigateTo(Page.BOOK_DETAILS, book.getId()));
         return card;
-    }
-
-    private javafx.scene.Node createCoverContent(Book book) {
-        Label placeholder = new Label("✦");
-        placeholder.getStyleClass().add("book-cover-icon");
-
-        String url = book.getCoverUrl();
-        if (url == null || url.isBlank()) {
-            return placeholder;
-        }
-
-        try {
-            Image image = new Image(url, 0, 170, true, true, true); // carrega em background
-            if (image.isError()) {
-                return placeholder;
-            }
-            ImageView view = new ImageView(image);
-            view.setFitHeight(170);
-            view.setPreserveRatio(true);
-            return view;
-        } catch (IllegalArgumentException e) {
-            return placeholder;
-        }
     }
 
     private void updateTotalLabel(int shown) {
@@ -247,16 +237,7 @@ public class LibraryController implements NavigableController {
         return parts.isEmpty() ? "—" : String.join(" · ", parts);
     }
 
-    /** Ajuste os nomes das constantes conforme o seu enum BookStatus. */
     private String statusLabel(BookStatus status) {
-        if (status == null) {
-            return "—";
-        }
-        return switch (status.name()) {
-            case "TO_READ" -> "Quero ler";
-            case "READING" -> "Lendo";
-            case "READ" -> "Lido";
-            default -> status.name();
-        };
+        return status == null ? "—" : status.getLabel();
     }
 }

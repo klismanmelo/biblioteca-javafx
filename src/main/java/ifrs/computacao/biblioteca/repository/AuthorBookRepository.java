@@ -17,6 +17,63 @@ public class AuthorBookRepository {
         this.emf = emf;
     }
 
+    // LISTAR TODOS OS AUTORES (ordem alfabética)
+    public List<AuthorBook> findAll() {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+            return em.createQuery(
+                    "SELECT a FROM AuthorBook a ORDER BY LOWER(a.name) ASC",
+                    AuthorBook.class)
+                    .getResultList();
+
+        } finally {
+            em.close();
+        }
+    }
+
+    // VERIFICAR SE JÁ EXISTE UM AUTOR COM ESSE NOME
+    public boolean existsByName(String name) {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+            return em.createQuery(
+                    "SELECT COUNT(a) FROM AuthorBook a " +
+                            "WHERE LOWER(a.name) = LOWER(:name)",
+                    Long.class)
+                    .setParameter("name", name)
+                    .getSingleResult() > 0;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    // CADASTRAR AUTOR
+    public AuthorBook save(AuthorBook author) {
+
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction transaction = em.getTransaction();
+
+        try {
+            transaction.begin();
+            em.persist(author);
+            transaction.commit();
+            return author;
+
+        } catch (RuntimeException e) {
+            if (transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
     // ASSOCIAR AUTOR A UM LIVRO
     public void addAuthorToBook(Long bookId, Long authorId) {
 

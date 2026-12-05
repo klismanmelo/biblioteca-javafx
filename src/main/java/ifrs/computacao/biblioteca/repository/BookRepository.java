@@ -8,6 +8,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,28 +28,7 @@ public class BookRepository {
         try {
             transaction.begin();
 
-            for (String name : authorNames) {
-
-                List<AuthorBook> found = em.createQuery(
-                        "SELECT a FROM AuthorBook a " +
-                                "WHERE LOWER(a.name) = LOWER(:name)",
-                        AuthorBook.class)
-                        .setParameter("name", name)
-                        .setMaxResults(1)
-                        .getResultList();
-
-                AuthorBook author;
-
-                if (found.isEmpty()) {
-                    author = new AuthorBook(name, null, null);
-                    em.persist(author);
-                } else {
-                    author = found.get(0);
-                }
-
-                book.getAuthors().add(author);
-            }
-
+            book.setAuthors(resolveAuthors(em, authorNames));
             em.persist(book);
 
             transaction.commit();
@@ -66,19 +46,46 @@ public class BookRepository {
         }
     }
 
-    // ATUALIZAR LIVRO
-    public Book update(Book book) {
+    /**
+     * Atualiza os dados de um livro existente, copiando os campos de
+     * {@code data} e substituindo a lista de autores.
+     */
+    public Book update(Long id, Book data, List<String> authorNames) {
         EntityManager em = emf.createEntityManager();
         EntityTransaction transaction = em.getTransaction();
 
         try {
             transaction.begin();
 
-            Book updatedBook = em.merge(book);
+            Book book = em.find(Book.class, id);
+
+            if (book == null) {
+                throw new IllegalArgumentException("Livro não encontrado.");
+            }
+
+            book.setTitle(data.getTitle());
+            book.setSubtitle(data.getSubtitle());
+            book.setPublisher(data.getPublisher());
+            book.setIsbn(data.getIsbn());
+            book.setGenre(data.getGenre());
+            book.setLanguage(data.getLanguage());
+            book.setTotalPages(data.getTotalPages());
+            book.setPublicationYear(data.getPublicationYear());
+            book.setDescription(data.getDescription());
+            book.setCoverUrl(data.getCoverUrl());
+            book.setStatus(data.getStatus());
+            book.setPriority(data.getPriority());
+            book.setTags(data.getTags());
+            book.setRating(data.getRating());
+
+            book.getAuthors().clear();
+            book.getAuthors().addAll(resolveAuthors(em, authorNames));
 
             transaction.commit();
 
-            return updatedBook;
+            // Garante que os autores estejam carregados antes de fechar o EM
+            book.getAuthors().size();
+            return book;
 
         } catch (RuntimeException e) {
             if (transaction.isActive()) {
@@ -91,14 +98,48 @@ public class BookRepository {
         }
     }
 
-    // BUSCAR LIVRO POR ID
+    /** Busca autores pelo nome (sem diferenciar maiúsculas) ou cria novos. */
+    private List<AuthorBook> resolveAuthors(EntityManager em, List<String> authorNames) {
+        List<AuthorBook> authors = new ArrayList<>();
+
+        for (String name : authorNames) {
+
+            List<AuthorBook> found = em.createQuery(
+                    "SELECT a FROM AuthorBook a " +
+                            "WHERE LOWER(a.name) = LOWER(:name)",
+                    AuthorBook.class)
+                    .setParameter("name", name)
+                    .setMaxResults(1)
+                    .getResultList();
+
+            AuthorBook author;
+
+            if (found.isEmpty()) {
+                author = new AuthorBook(name, null, null);
+                em.persist(author);
+            } else {
+                author = found.get(0);
+            }
+
+            authors.add(author);
+        }
+
+        return authors;
+    }
+
+    // BUSCAR LIVRO POR ID (já com os autores carregados)
     public Optional<Book> findById(Long id) {
         EntityManager em = emf.createEntityManager();
 
         try {
-            Book book = em.find(Book.class, id);
-
-            return Optional.ofNullable(book);
+            return em.createQuery(
+                    "SELECT DISTINCT b FROM Book b " +
+                            "LEFT JOIN FETCH b.authors " +
+                            "WHERE b.id = :id",
+                    Book.class)
+                    .setParameter("id", id)
+                    .getResultStream()
+                    .findFirst();
 
         } finally {
             em.close();
@@ -178,7 +219,7 @@ public class BookRepository {
         }
     }
 
-    // EXCLUIR LIVRO
+    // EXCLUIR LIVRO (ainda não exposto na interface)
     public void deleteById(Long id) {
         EntityManager em = emf.createEntityManager();
         EntityTransaction transaction = em.getTransaction();

@@ -3,14 +3,12 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ProgressBar?>
-<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -22,383 +20,112 @@
             stylesheets="@styles/BookDetails.css"
             styleClass="details-root">
 
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="details-topbar">
+            <Button text="← Voltar para a biblioteca"
+                    onAction="#onBackClick"
+                    styleClass="back-button"/>
+        </HBox>
+    </top>
+
     <center>
-        <VBox spacing="20">
+        <StackPane>
 
-            <!-- CABEÇALHO DO LIVRO -->
-            <HBox spacing="28" styleClass="book-header">
+            <!-- Mensagem enquanto carrega / livro não encontrado -->
+            <Label fx:id="statusMessageLabel"
+                   text="Carregando livro..."
+                   styleClass="status-message"/>
 
-                <!-- CAPA -->
-                <StackPane prefWidth="180"
-                           minWidth="180"
-                           prefHeight="260"
-                           styleClass="book-cover">
+            <VBox fx:id="contentBox" spacing="20" visible="false">
 
-                    <VBox alignment="BOTTOM_LEFT"
-                          spacing="8"
-                          styleClass="cover-content">
+                <!-- CABEÇALHO DO LIVRO -->
+                <HBox spacing="28" styleClass="book-header">
 
-                        <Label text="Dom Casmurro"
-                               wrapText="true"
-                               styleClass="cover-title"/>
+                    <!-- CAPA (CoverView criada pelo controller) -->
+                    <StackPane fx:id="coverContainer" minWidth="180"/>
+
+                    <!-- INFORMAÇÕES PRINCIPAIS -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+
+                        <Label fx:id="metaLabel" styleClass="book-meta"/>
+
+                        <Label fx:id="titleLabel" wrapText="true" styleClass="book-title"/>
+
+                        <Label fx:id="subtitleLabel" wrapText="true" styleClass="book-subtitle"/>
+
+                        <Label fx:id="authorLabel" wrapText="true" styleClass="book-author"/>
+
+                        <!-- STATUS E TAGS -->
+                        <FlowPane fx:id="tagsBox" hgap="8" vgap="8" styleClass="book-tags"/>
+
+                        <!-- AVALIAÇÃO E PRIORIDADE -->
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label fx:id="ratingLabel" styleClass="book-rating"/>
+                            <Label fx:id="priorityLabel" styleClass="rating-description"/>
+                        </HBox>
+
+                        <!-- SINOPSE -->
+                        <Label fx:id="synopsisLabel" wrapText="true" styleClass="book-synopsis"/>
 
                     </VBox>
 
-                </StackPane>
+                    <!-- AÇÕES -->
+                    <VBox spacing="8" prefWidth="115" minWidth="115">
+                        <Button fx:id="editBookButton"
+                                text="Editar"
+                                maxWidth="Infinity"
+                                onAction="#onEditClick"
+                                styleClass="primary-button"/>
+                    </VBox>
 
-                <!-- INFORMAÇÕES PRINCIPAIS -->
-                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                </HBox>
 
-                    <Label text="ROMANCE · PORTUGUÊS · 256 PÁGINAS"
-                           styleClass="book-meta"/>
+                <!-- NAVEGAÇÃO INTERNA -->
+                <TabPane fx:id="detailsTabPane"
+                         tabClosingPolicy="UNAVAILABLE"
+                         VBox.vgrow="ALWAYS"
+                         styleClass="details-tabs">
 
-                    <Label text="Dom Casmurro"
-                           styleClass="book-title"/>
+                    <!-- ABA: INFORMAÇÕES -->
+                    <Tab text="Informações">
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="details-scroll">
+                            <HBox spacing="14" styleClass="tab-content">
 
-                    <Label text="Machado de Assis · Editora Garnier · 1899"
-                           styleClass="book-author"/>
-
-                    <!-- STATUS E TAGS -->
-                    <HBox spacing="8" styleClass="book-tags">
-
-                        <Label text="Concluído"
-                               styleClass="tag-status"/>
-
-                        <Label text="clássico"
-                               styleClass="tag-normal"/>
-
-                        <Label text="releitura"
-                               styleClass="tag-normal"/>
-
-                    </HBox>
-
-                    <!-- AVALIAÇÃO -->
-                    <HBox spacing="6" alignment="CENTER_LEFT">
-
-                        <Label text="★★★★★"
-                               styleClass="book-rating"/>
-
-                        <Label text="Lido 2 vezes"
-                               styleClass="rating-description"/>
-
-                    </HBox>
-
-                    <!-- SINOPSE -->
-                    <Label text="Bento Santiago revisita a juventude e o ciúme que moldou sua vida. [Sinopse do livro]"
-                           wrapText="true"
-                           styleClass="book-synopsis"/>
-
-                </VBox>
-
-                <!-- AÇÕES -->
-                <VBox spacing="8" prefWidth="115">
-
-                    <Button fx:id="newReadingButton"
-                            text="Nova leitura"
-                            maxWidth="Infinity"
-                            styleClass="primary-button"/>
-
-                    <Button fx:id="editBookButton"
-                            text="Editar"
-                            maxWidth="Infinity"
-                            styleClass="secondary-button"/>
-
-                </VBox>
-
-            </HBox>
-
-            <!-- NAVEGAÇÃO INTERNA -->
-            <TabPane fx:id="detailsTabPane"
-                     tabClosingPolicy="UNAVAILABLE"
-                     VBox.vgrow="ALWAYS"
-                     styleClass="details-tabs">
-
-                <!-- ABA: LEITURAS -->
-                <Tab text="Leituras">
-
-                    <HBox spacing="14" styleClass="tab-content">
-
-                        <!-- HISTÓRICO DE LEITURAS -->
-                        <VBox spacing="15"
-                              HBox.hgrow="ALWAYS"
-                              styleClass="content-card">
-
-                            <Label text="Linha do tempo de leituras"
-                                   styleClass="section-title"/>
-
-                            <VBox spacing="15"
-                                  styleClass="reading-timeline">
-
-                                <VBox spacing="5"
-                                      styleClass="timeline-entry">
-
-                                    <Label text="2ª leitura · 05/06/2026 → 20/06/2026 · ★★★★☆"
-                                           styleClass="timeline-title"/>
-
-                                    <Label text="&quot;Percebi mais ironia dessa vez.&quot;"
-                                           styleClass="timeline-description"/>
-
+                                <VBox spacing="14" HBox.hgrow="ALWAYS" styleClass="content-card">
+                                    <Label text="Dados bibliográficos" styleClass="section-title"/>
+                                    <VBox fx:id="bibliographicBox" spacing="8"/>
                                 </VBox>
 
-                                <VBox spacing="5"
-                                      styleClass="timeline-entry">
-
-                                    <Label text="1ª leitura · 10/01/2025 → 25/01/2025 · ★★★★★"
-                                           styleClass="timeline-title"/>
-
-                                    <Label text="&quot;Fiquei preso à dúvida sobre Capitu.&quot;"
-                                           styleClass="timeline-description"/>
-
+                                <VBox spacing="14" HBox.hgrow="ALWAYS" styleClass="content-card">
+                                    <Label text="Organização" styleClass="section-title"/>
+                                    <VBox fx:id="organizationBox" spacing="8"/>
                                 </VBox>
 
-                            </VBox>
+                            </HBox>
+                        </ScrollPane>
+                    </Tab>
 
-                            <Button fx:id="compareReadingsButton"
-                                    text="Comparar leituras"
-                                    styleClass="secondary-button"
-                                    maxWidth="170"/>
-
-                        </VBox>
-
-                        <!-- COLUNA LATERAL -->
-                        <VBox spacing="14"
-                              prefWidth="300"
-                              minWidth="260">
-
-                            <!-- PROGRESSO -->
-                            <VBox spacing="12"
-                                  styleClass="content-card">
-
-                                <Label text="Progresso"
-                                       styleClass="section-title"/>
-
-                                <ProgressBar progress="1.0"
-                                             maxWidth="Infinity"
-                                             styleClass="reading-progress"/>
-
-                                <Label text="256 de 256 páginas · 100%"
-                                       styleClass="progress-description"/>
-
-                            </VBox>
-
-                            <!-- CITAÇÃO FAVORITA -->
-                            <VBox spacing="12"
-                                  styleClass="quote-card">
-
-                                <Label text="“Citação favorita aparece aqui, como página de diário.”"
+                    <!-- ABA: LEITURAS (próxima etapa) -->
+                    <Tab text="Leituras">
+                        <VBox spacing="15" styleClass="tab-content">
+                            <VBox spacing="8" styleClass="content-card">
+                                <Label text="Linha do tempo de leituras" styleClass="section-title"/>
+                                <Label text="Em breve você vai poder registrar cada leitura deste livro, com datas, progresso, anotações e citações."
                                        wrapText="true"
-                                       styleClass="favorite-quote"/>
-
-                                <Label text="p. 112 · 14/01/2025"
-                                       styleClass="quote-reference"/>
-
+                                       styleClass="note-description"/>
                             </VBox>
-
                         </VBox>
+                    </Tab>
 
-                    </HBox>
+                </TabPane>
 
-                </Tab>
+            </VBox>
 
-                <!-- ABA: PROGRESSO -->
-                <Tab text="Progresso">
-
-                    <VBox spacing="18" styleClass="tab-content">
-
-                        <VBox spacing="12" styleClass="content-card">
-
-                            <Label text="Sua jornada de leitura"
-                                   styleClass="section-title"/>
-
-                            <Label text="256 de 256 páginas concluídas"
-                                   styleClass="progress-heading"/>
-
-                            <ProgressBar progress="1.0"
-                                         maxWidth="Infinity"
-                                         styleClass="reading-progress"/>
-
-                            <Label text="100% concluído"
-                                   styleClass="progress-description"/>
-
-                        </VBox>
-
-                        <VBox spacing="12" styleClass="content-card">
-
-                            <Label text="Histórico diário"
-                                   styleClass="section-title"/>
-
-                            <Label text="14/06/2026 · 25 páginas lidas"
-                                   styleClass="timeline-description"/>
-
-                            <Label text="15/06/2026 · 18 páginas lidas"
-                                   styleClass="timeline-description"/>
-
-                            <Label text="16/06/2026 · 32 páginas lidas"
-                                   styleClass="timeline-description"/>
-
-                        </VBox>
-
-                    </VBox>
-
-                </Tab>
-
-                <!-- ABA: ANOTAÇÕES -->
-                <Tab text="Anotações (12)">
-
-                    <VBox spacing="15" styleClass="tab-content">
-
-                        <HBox alignment="CENTER_LEFT">
-                            <Label text="Minhas anotações"
-                                   styleClass="section-title"/>
-
-                            <Region HBox.hgrow="ALWAYS"/>
-
-                            <Button text="Nova anotação"
-                                    styleClass="primary-button"/>
-                        </HBox>
-
-                        <VBox spacing="8" styleClass="content-card">
-
-                            <Label text="Sobre a narrativa"
-                                   styleClass="note-title"/>
-
-                            <Label text="A construção da memória pelo narrador torna difícil distinguir os acontecimentos reais das interpretações pessoais."
-                                   wrapText="true"
-                                   styleClass="note-description"/>
-
-                            <Label text="Página 45 · 12/06/2026"
-                                   styleClass="note-reference"/>
-
-                        </VBox>
-
-                        <VBox spacing="8" styleClass="content-card">
-
-                            <Label text="A dúvida sobre Capitu"
-                                   styleClass="note-title"/>
-
-                            <Label text="O livro provoca uma reflexão interessante sobre ciúme, confiança e memória."
-                                   wrapText="true"
-                                   styleClass="note-description"/>
-
-                            <Label text="Página 112 · 15/06/2026"
-                                   styleClass="note-reference"/>
-
-                        </VBox>
-
-                    </VBox>
-
-                </Tab>
-
-                <!-- ABA: CITAÇÕES -->
-                <Tab text="Citações (7)">
-
-                    <VBox spacing="15" styleClass="tab-content">
-
-                        <HBox alignment="CENTER_LEFT">
-                            <Label text="Citações favoritas"
-                                   styleClass="section-title"/>
-
-                            <Region HBox.hgrow="ALWAYS"/>
-
-                            <Button text="Nova citação"
-                                    styleClass="primary-button"/>
-                        </HBox>
-
-                        <VBox spacing="10" styleClass="quote-card">
-
-                            <Label text="“Não consultes dicionários. Casmurro não está aqui no sentido que eles lhe dão, mas no que lhe pôs o vulgo de homem calado e metido consigo.”"
-                                   wrapText="true"
-                                   styleClass="favorite-quote"/>
-
-                            <Label text="Página 2"
-                                   styleClass="quote-reference"/>
-
-                        </VBox>
-
-                        <VBox spacing="10" styleClass="quote-card">
-
-                            <Label text="“A vida é cheia de obrigações que a gente cumpre por mais vontade que tenha de as infringir.”"
-                                   wrapText="true"
-                                   styleClass="favorite-quote"/>
-
-                            <Label text="Página 112"
-                                   styleClass="quote-reference"/>
-
-                        </VBox>
-
-                    </VBox>
-
-                </Tab>
-
-                <!-- ABA: INFORMAÇÕES -->
-                <Tab text="Informações">
-
-                    <VBox spacing="15" styleClass="tab-content">
-
-                        <VBox spacing="14" styleClass="content-card">
-
-                            <Label text="Dados bibliográficos"
-                                   styleClass="section-title"/>
-
-                            <VBox spacing="8">
-                                <Label text="Título: Dom Casmurro"
-                                       styleClass="info-description"/>
-
-                                <Label text="Autor: Machado de Assis"
-                                       styleClass="info-description"/>
-
-                                <Label text="Editora: Garnier"
-                                       styleClass="info-description"/>
-
-                                <Label text="Publicação: 1899"
-                                       styleClass="info-description"/>
-
-                                <Label text="ISBN: Não informado"
-                                       styleClass="info-description"/>
-
-                                <Label text="Idioma: Português"
-                                       styleClass="info-description"/>
-
-                                <Label text="Gênero: Romance"
-                                       styleClass="info-description"/>
-
-                                <Label text="Páginas: 256"
-                                       styleClass="info-description"/>
-
-                            </VBox>
-
-                        </VBox>
-
-                        <VBox spacing="14" styleClass="content-card">
-
-                            <Label text="Aquisição e organização"
-                                   styleClass="section-title"/>
-
-                            <Label text="Formato: Físico"
-                                   styleClass="info-description"/>
-
-                            <Label text="Data de aquisição: Não informada"
-                                   styleClass="info-description"/>
-
-                            <Label text="Preço: Não informado"
-                                   styleClass="info-description"/>
-
-                            <Label text="Status: Concluído"
-                                   styleClass="info-description"/>
-
-                        </VBox>
-
-                    </VBox>
-
-                </Tab>
-
-            </TabPane>
-
-        </VBox>
+        </StackPane>
     </center>
 
     <padding>
-        <Insets top="30" right="30" bottom="30" left="30"/>
+        <Insets top="20" right="30" bottom="30" left="30"/>
     </padding>
 
 </BorderPane>

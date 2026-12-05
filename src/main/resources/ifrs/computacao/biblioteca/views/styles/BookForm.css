@@ -186,3 +186,148 @@
     -fx-font-size: 11px;
     -fx-text-fill: #76685B;
 }
+
+/* =========================================
+   ROLAGEM
+   ========================================= */
+
+.form-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.form-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.form-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+
+.form-scroll .scroll-bar .thumb {
+    -fx-background-color: #E5D5BD;
+    -fx-background-radius: 4;
+}
+
+.form-scroll .scroll-bar .increment-button,
+.form-scroll .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+}
+
+/* =========================================
+   CAPA (prévia e arrastar-e-soltar)
+   ========================================= */
+
+.cover-drop-area {
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-border-radius: 9;
+}
+
+.cover-drop-area.drag-over {
+    -fx-border-color: #93412D;
+    -fx-border-style: segments(5, 5);
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #93412D;
+    -fx-font-size: 12px;
+    -fx-underline: true;
+    -fx-cursor: hand;
+    -fx-padding: 2 0;
+}
+
+/* =========================================
+   AUTORES
+   ========================================= */
+
+.author-combo {
+    -fx-padding: 0;
+}
+
+.author-combo .text-field {
+    -fx-background-color: transparent;
+    -fx-padding: 10 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: #302722;
+    -fx-prompt-text-fill: #A99B89;
+}
+
+.author-chip {
+    -fx-background-color: #302722;
+    -fx-background-radius: 16;
+    -fx-padding: 4 6 4 12;
+}
+
+.author-chip-label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+}
+
+.author-chip-remove {
+    -fx-background-color: transparent;
+    -fx-text-fill: #DCCCB5;
+    -fx-font-size: 12px;
+    -fx-padding: 0 4;
+    -fx-cursor: hand;
+}
+
+.author-chip-remove:hover {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* =========================================
+   SINOPSE, PRIORIDADE E AVALIAÇÃO
+   ========================================= */
+
+.form-area {
+    -fx-pref-height: 80px;
+    -fx-padding: 4;
+}
+
+.form-area .content {
+    -fx-background-color: transparent;
+}
+
+.rating-box {
+    -fx-pref-height: 40px;
+}
+
+.rating-star {
+    -fx-font-size: 22px;
+    -fx-text-fill: #CBB18E;
+    -fx-cursor: hand;
+}
+
+.rating-star.filled {
+    -fx-text-fill: #963F2B;
+}
+
+/* =========================================
+   ERROS DE VALIDAÇÃO
+   ========================================= */
+
+.error-box {
+    -fx-background-color: #FBEAE5;
+    -fx-border-color: #D9A396;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 10 14;
+}
+
+.error-text {
+    -fx-text-fill: #8A2E1E;
+    -fx-font-size: 12px;
+}
+
+.form-field.field-error,
+.field-error {
+    -fx-border-color: #C0392B;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+}
