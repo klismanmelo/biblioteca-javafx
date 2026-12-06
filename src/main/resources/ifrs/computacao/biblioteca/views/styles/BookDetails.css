@@ -364,3 +364,20 @@
     -fx-text-fill: #302722;
     -fx-min-width: 130px;
 }
+
+.danger-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #C9A39A;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 10 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8A2E1E;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #FBEAE5;
+    -fx-border-color: #8A2E1E;
+}

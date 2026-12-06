@@ -219,8 +219,12 @@ public class BookRepository {
         }
     }
 
-    // EXCLUIR LIVRO (ainda não exposto na interface)
-    public void deleteById(Long id) {
+    /**
+     * Exclui o livro (as ligações com autores saem junto; os autores ficam).
+     *
+     * @return o livro excluído, ou vazio se ele não existia
+     */
+    public Optional<Book> deleteById(Long id) {
         EntityManager em = emf.createEntityManager();
         EntityTransaction transaction = em.getTransaction();
 
@@ -230,10 +234,13 @@ public class BookRepository {
             Book book = em.find(Book.class, id);
 
             if (book != null) {
+                book.getAuthors().clear();
                 em.remove(book);
             }
 
             transaction.commit();
+
+            return Optional.ofNullable(book);
 
         } catch (RuntimeException e) {
             if (transaction.isActive()) {

@@ -76,6 +76,12 @@
                                 maxWidth="Infinity"
                                 onAction="#onEditClick"
                                 styleClass="primary-button"/>
+
+                        <Button fx:id="deleteBookButton"
+                                text="Excluir"
+                                maxWidth="Infinity"
+                                onAction="#onDeleteClick"
+                                styleClass="danger-button"/>
                     </VBox>
 
                 </HBox>

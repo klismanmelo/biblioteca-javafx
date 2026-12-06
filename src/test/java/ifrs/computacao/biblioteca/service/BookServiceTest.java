@@ -112,6 +112,15 @@ class BookServiceTest {
     }
 
     @Test
+    void excluiLivroMasMantemOsAutores() {
+        Book book = service.registerBook(input("Livro", List.of("Autor 1"), null, null, null));
+        service.deleteBook(book.getId());
+
+        assertTrue(service.findBook(book.getId()).isEmpty());
+        assertEquals(1, new AuthorBookRepository(emf).findAll().size());
+    }
+
+    @Test
     void criaOsCincoAutoresIniciaisSemDuplicar() {
         authorService.seedInitialAuthors();
         List<String> names = new AuthorBookRepository(emf).findAll().stream()

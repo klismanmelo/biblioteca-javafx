@@ -5,6 +5,7 @@ import ifrs.computacao.biblioteca.models.Book;
 import ifrs.computacao.biblioteca.models.BookPriority;
 import ifrs.computacao.biblioteca.models.BookStatus;
 import ifrs.computacao.biblioteca.repository.BookRepository;
+import ifrs.computacao.biblioteca.util.CoverStorage;
 
 import java.time.Year;
 import java.util.ArrayList;
@@ -63,6 +64,17 @@ public class BookService {
         Book data = new Book();
         List<String> authors = validateAndFill(data, input, id);
         return bookRepository.update(id, data, authors);
+    }
+
+    /**
+     * Exclui um livro da biblioteca e apaga a imagem de capa dele.
+     */
+    public void deleteBook(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("Livro não informado.");
+        }
+        bookRepository.deleteById(id)
+                .ifPresent(book -> CoverStorage.deleteQuietly(book.getCoverUrl()));
     }
 
     /** Busca um livro (com autores) pelo id. */

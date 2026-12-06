@@ -11,6 +11,10 @@ import ifrs.computacao.biblioteca.util.CoverView;
 import ifrs.computacao.biblioteca.util.FxAsync;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
@@ -59,6 +63,10 @@ public class BookDetailsController implements NavigableController {
     private VBox bibliographicBox;
     @FXML
     private VBox organizationBox;
+    @FXML
+    private Button editBookButton;
+    @FXML
+    private Button deleteBookButton;
 
     @Override
     public void setNavigationController(NavigationController navigationController) {
@@ -227,6 +235,43 @@ public class BookDetailsController implements NavigableController {
         if (bookId != null) {
             navigationController.navigateTo(Page.BOOK_FORM, bookId);
         }
+    }
+
+    @FXML
+    private void onDeleteClick() {
+        if (bookId == null) {
+            return;
+        }
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Excluir livro");
+        confirm.setHeaderText("Excluir \"" + titleLabel.getText() + "\"?");
+        confirm.setContentText("O livro e a capa dele serão removidos da biblioteca. "
+                + "Essa ação não pode ser desfeita.");
+
+        ButtonType delete = new ButtonType("Excluir", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancel = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        confirm.getButtonTypes().setAll(cancel, delete);
+
+        if (confirm.showAndWait().orElse(cancel) != delete) {
+            return;
+        }
+
+        editBookButton.setDisable(true);
+        deleteBookButton.setDisable(true);
+
+        FxAsync.run(() -> {
+            bookService.deleteBook(bookId);
+            return null;
+        }, ignored -> navigationController.navigateTo(Page.BOOK_LIBRARY), error -> {
+            editBookButton.setDisable(false);
+            deleteBookButton.setDisable(false);
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Erro ao excluir");
+            alert.setHeaderText(null);
+            alert.setContentText("Não foi possível excluir o livro. Tente novamente.");
+            alert.showAndWait();
+        });
     }
 
     @FXML

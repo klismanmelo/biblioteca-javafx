@@ -6,6 +6,7 @@ module ifrs.computacao.biblioteca {
     requires jakarta.persistence;
     requires org.hibernate.orm.core;
     requires java.sql;
+    requires java.net.http;
 
     // Driver SQLite (módulo automático, se aplicável)
     requires org.xerial.sqlitejdbc;
