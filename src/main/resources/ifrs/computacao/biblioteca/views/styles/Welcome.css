@@ -99,3 +99,169 @@
     -fx-text-fill: #76685B;
     -fx-line-spacing: 5px;
 }
+
+/* =========================================
+   PAINEL "LENDO AGORA"
+   ========================================= */
+
+.welcome-scroll,
+.welcome-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.welcome-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+
+.welcome-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #D8C6AC;
+    -fx-background-radius: 4;
+}
+
+.dashboard-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.section-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #93412D;
+}
+
+.year-mini-card,
+.actions-card,
+.empty-card,
+.reading-card {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: #E5D5BD;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 20 22 20 22;
+    -fx-effect: dropshadow(gaussian, rgba(48, 39, 34, 0.06), 12, 0, 0, 4);
+}
+
+.reading-card {
+    -fx-cursor: hand;
+}
+
+.reading-card:hover {
+    -fx-border-color: #C9A98A;
+}
+
+.year-mini-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.year-mini-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: #76685B;
+}
+
+.empty-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 17px;
+    -fx-text-fill: #302722;
+}
+
+.goal-progress,
+.reading-progress {
+    -fx-pref-height: 10;
+}
+
+.goal-progress > .track,
+.reading-progress > .track {
+    -fx-background-color: #EFE4D3;
+    -fx-background-radius: 5;
+}
+
+.goal-progress > .bar,
+.reading-progress > .bar {
+    -fx-background-color: #93412D;
+    -fx-background-radius: 5;
+    -fx-background-insets: 0;
+}
+
+.reading-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.reading-author {
+    -fx-font-size: 13px;
+    -fx-text-fill: #76685B;
+}
+
+.reading-page {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.reading-meta {
+    -fx-font-size: 12px;
+    -fx-text-fill: #A18D75;
+}
+
+.paused-badge {
+    -fx-background-color: #EFE4D3;
+    -fx-text-fill: #76685B;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9 3 9;
+    -fx-background-radius: 10;
+}
+
+.primary-button {
+    -fx-background-color: #93412D;
+    -fx-text-fill: #FFFDFA;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #7C3524;
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #93412D;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #93412D;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 20 9 20;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #F3E6DA;
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #93412D;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.link-button:hover {
+    -fx-underline: true;
+}

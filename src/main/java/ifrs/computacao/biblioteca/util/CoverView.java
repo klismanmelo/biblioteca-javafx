@@ -56,11 +56,14 @@ public class CoverView extends StackPane {
         titleLabel.setWrapText(true);
         titleLabel.setTextAlignment(TextAlignment.LEFT);
         titleLabel.setTextFill(Color.web("#FFF9EE"));
-        titleLabel.setMaxWidth(width - 24);
+        // Capas pequenas (painel, "Meu ano") usam margem e fonte menores
+        double margin = width < 100 ? 6 : 12;
+        long fontSize = width < 100 ? Math.max(8, Math.round(width / 8.5)) : Math.max(13, Math.round(width / 9));
+        titleLabel.setMaxWidth(width - 2 * margin);
         titleLabel.setStyle("-fx-font-family: 'Georgia'; -fx-font-weight: bold; -fx-font-size: "
-                + Math.max(13, Math.round(width / 9)) + "px;");
+                + fontSize + "px;");
         StackPane.setAlignment(titleLabel, Pos.BOTTOM_LEFT);
-        StackPane.setMargin(titleLabel, new Insets(12));
+        StackPane.setMargin(titleLabel, new Insets(margin));
 
         showTypographic();
     }

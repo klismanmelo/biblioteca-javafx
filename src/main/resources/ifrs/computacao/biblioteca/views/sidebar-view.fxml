@@ -46,6 +46,12 @@
                 styleClass="sidebar-button"
                 onAction="#onBookLibraryClick"/>
 
+        <Button fx:id="yearButton"
+                text="Meu ano"
+                maxWidth="Infinity"
+                styleClass="sidebar-button"
+                onAction="#onYearClick"/>
+
         <Button fx:id="bookFormButton"
                 text="Adicionar livro"
                 maxWidth="Infinity"

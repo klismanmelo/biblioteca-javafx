@@ -236,3 +236,27 @@
     -fx-text-fill: #76685B;
     -fx-max-width: 360px;
 }
+/* =========================================
+   PROGRESSO DA LEITURA NO CARD
+   ========================================= */
+
+.book-progress-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #93412D;
+}
+
+.book-progress {
+    -fx-pref-height: 7;
+}
+
+.book-progress > .track {
+    -fx-background-color: #EFE4D3;
+    -fx-background-radius: 4;
+}
+
+.book-progress > .bar {
+    -fx-background-color: #93412D;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+}

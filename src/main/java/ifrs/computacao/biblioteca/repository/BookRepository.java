@@ -234,6 +234,21 @@ public class BookRepository {
             Book book = em.find(Book.class, id);
 
             if (book != null) {
+                // Anotações, citações, leituras e diário do livro saem junto
+                em.createQuery("DELETE FROM Note n WHERE n.book.id = :id")
+                        .setParameter("id", id)
+                        .executeUpdate();
+                em.createQuery("DELETE FROM Quote q WHERE q.book.id = :id")
+                        .setParameter("id", id)
+                        .executeUpdate();
+                em.createQuery("DELETE FROM ReadingLog l WHERE l.reading.id IN "
+                        + "(SELECT r.id FROM Reading r WHERE r.book.id = :id)")
+                        .setParameter("id", id)
+                        .executeUpdate();
+                em.createQuery("DELETE FROM Reading r WHERE r.book.id = :id")
+                        .setParameter("id", id)
+                        .executeUpdate();
+
                 book.getAuthors().clear();
                 em.remove(book);
             }

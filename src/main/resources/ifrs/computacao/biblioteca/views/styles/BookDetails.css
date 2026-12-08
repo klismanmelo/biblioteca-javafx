@@ -381,3 +381,142 @@
     -fx-background-color: #FBEAE5;
     -fx-border-color: #8A2E1E;
 }
+
+/* =========================================
+   DIÁRIO DE LEITURA
+   ========================================= */
+
+.reading-heading {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.reading-badge {
+    -fx-background-color: #F1E6D2;
+    -fx-background-radius: 14;
+    -fx-padding: 3 10;
+    -fx-font-size: 11px;
+    -fx-text-fill: #76685B;
+}
+
+.reading-badge.paused {
+    -fx-background-color: #FBEAE5;
+    -fx-text-fill: #8A2E1E;
+}
+
+.muted-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #76685B;
+}
+
+.big-page {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #93412D;
+    -fx-font-size: 12px;
+    -fx-underline: true;
+    -fx-cursor: hand;
+    -fx-padding: 2 0;
+}
+
+.small-button {
+    -fx-padding: 7 12;
+    -fx-font-size: 12px;
+}
+
+.stat-box {
+    -fx-background-color: #F8F3E9;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14;
+}
+
+.stat-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.stat-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #76685B;
+}
+
+.diary-entry {
+    -fx-border-color: transparent transparent #EFE5D5 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 0 10 0;
+}
+
+.delete-x {
+    -fx-background-color: transparent;
+    -fx-text-fill: #A99B89;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-padding: 0 4;
+}
+
+.delete-x:hover {
+    -fx-text-fill: #8A2E1E;
+}
+
+/* Diálogos do diário */
+.reading-dialog {
+    -fx-background-color: #FFFDFA;
+    -fx-font-family: "Arial";
+}
+
+.reading-dialog .header-panel {
+    -fx-background-color: #F8F3E9;
+}
+
+.reading-dialog .header-panel .label {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.dialog-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #76685B;
+}
+
+.dialog-error {
+    -fx-text-fill: #8A2E1E;
+    -fx-font-size: 12px;
+}
+
+/* Anotações e citações */
+.quote-action {
+    -fx-background-color: transparent;
+    -fx-text-fill: #DCCCB5;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-padding: 2 6 2 0;
+}
+
+.quote-action:hover {
+    -fx-text-fill: #FFFFFF;
+    -fx-underline: true;
+}
+
+.quote-favorite-badge {
+    -fx-text-fill: #E8C27A;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.empty-hint {
+    -fx-font-size: 13px;
+    -fx-text-fill: #76685B;
+    -fx-padding: 10 0;
+}

@@ -10,6 +10,11 @@
 
         <class>ifrs.computacao.biblioteca.models.Book</class>
         <class>ifrs.computacao.biblioteca.models.AuthorBook</class>
+        <class>ifrs.computacao.biblioteca.models.Reading</class>
+        <class>ifrs.computacao.biblioteca.models.ReadingLog</class>
+        <class>ifrs.computacao.biblioteca.models.Note</class>
+        <class>ifrs.computacao.biblioteca.models.Quote</class>
+        <class>ifrs.computacao.biblioteca.models.ReadingGoal</class>
 
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 

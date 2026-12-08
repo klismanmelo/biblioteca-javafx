@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -70,12 +71,18 @@
                     </VBox>
 
                     <!-- AÇÕES -->
-                    <VBox spacing="8" prefWidth="115" minWidth="115">
+                    <VBox spacing="8" prefWidth="165" minWidth="165">
+                        <Button fx:id="readingActionButton"
+                                text="Iniciar leitura"
+                                maxWidth="Infinity"
+                                onAction="#onReadingActionClick"
+                                styleClass="primary-button"/>
+
                         <Button fx:id="editBookButton"
                                 text="Editar"
                                 maxWidth="Infinity"
                                 onAction="#onEditClick"
-                                styleClass="primary-button"/>
+                                styleClass="secondary-button"/>
 
                         <Button fx:id="deleteBookButton"
                                 text="Excluir"
@@ -91,6 +98,77 @@
                          tabClosingPolicy="UNAVAILABLE"
                          VBox.vgrow="ALWAYS"
                          styleClass="details-tabs">
+
+                    <!-- ABA: LEITURAS -->
+                    <Tab text="Leituras">
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="details-scroll">
+                            <HBox spacing="14" styleClass="tab-content">
+
+                                <VBox spacing="14" prefWidth="340" minWidth="300">
+                                    <!-- LEITURA ATUAL (preenchida pelo controller) -->
+                                    <VBox fx:id="currentReadingBox" spacing="12" styleClass="content-card"/>
+
+                                    <!-- CITAÇÃO FAVORITA (aparece só se houver) -->
+                                    <VBox fx:id="favoriteQuoteBox"
+                                          spacing="10"
+                                          visible="false"
+                                          managed="false"
+                                          styleClass="quote-card"/>
+                                </VBox>
+
+                                <!-- LINHA DO TEMPO -->
+                                <VBox spacing="15" HBox.hgrow="ALWAYS" styleClass="content-card">
+                                    <Label text="Linha do tempo de leituras" styleClass="section-title"/>
+                                    <VBox fx:id="timelineBox" spacing="15" styleClass="reading-timeline"/>
+                                </VBox>
+
+                            </HBox>
+                        </ScrollPane>
+                    </Tab>
+
+                    <!-- ABA: PROGRESSO -->
+                    <Tab text="Progresso">
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="details-scroll">
+                            <VBox spacing="14" styleClass="tab-content">
+
+                                <VBox fx:id="progressBox" spacing="12" styleClass="content-card"/>
+
+                                <VBox spacing="12" styleClass="content-card">
+                                    <Label text="Diário de leitura" styleClass="section-title"/>
+                                    <VBox fx:id="diaryBox" spacing="10"/>
+                                </VBox>
+
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
+
+                    <!-- ABA: ANOTAÇÕES -->
+                    <Tab fx:id="notesTab" text="Anotações">
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="details-scroll">
+                            <VBox spacing="15" styleClass="tab-content">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Minhas anotações" styleClass="section-title"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="Nova anotação" onAction="#onNewNote" styleClass="primary-button"/>
+                                </HBox>
+                                <VBox fx:id="notesBox" spacing="12"/>
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
+
+                    <!-- ABA: CITAÇÕES -->
+                    <Tab fx:id="quotesTab" text="Citações">
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="details-scroll">
+                            <VBox spacing="15" styleClass="tab-content">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Citações favoritas" styleClass="section-title"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="Nova citação" onAction="#onNewQuote" styleClass="primary-button"/>
+                                </HBox>
+                                <VBox fx:id="quotesBox" spacing="12"/>
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
 
                     <!-- ABA: INFORMAÇÕES -->
                     <Tab text="Informações">
@@ -109,18 +187,6 @@
 
                             </HBox>
                         </ScrollPane>
-                    </Tab>
-
-                    <!-- ABA: LEITURAS (próxima etapa) -->
-                    <Tab text="Leituras">
-                        <VBox spacing="15" styleClass="tab-content">
-                            <VBox spacing="8" styleClass="content-card">
-                                <Label text="Linha do tempo de leituras" styleClass="section-title"/>
-                                <Label text="Em breve você vai poder registrar cada leitura deste livro, com datas, progresso, anotações e citações."
-                                       wrapText="true"
-                                       styleClass="note-description"/>
-                            </VBox>
-                        </VBox>
                     </Tab>
 
                 </TabPane>

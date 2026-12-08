@@ -1,0 +1,199 @@
+/* =========================================
+   MEU ANO (mesma paleta da biblioteca)
+   ========================================= */
+
+.year-root {
+    -fx-background-color: #F8F3E9;
+    -fx-font-family: "Arial";
+}
+
+.year-header {
+    -fx-padding: 0 0 18 0;
+}
+
+.year-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #93412D;
+}
+
+.year-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.year-subtitle,
+.muted-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #76685B;
+}
+
+.year-combo {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: #E5D5BD;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-font-size: 13px;
+}
+
+.year-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.year-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.year-content {
+    -fx-padding: 0 6 20 0;
+}
+
+.year-card {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: #E5D5BD;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 18 20;
+}
+
+.card-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.goal-text {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.goal-progress,
+.reading-progress {
+    -fx-pref-height: 10px;
+    -fx-accent: #963F2B;
+}
+
+.goal-progress > .track,
+.reading-progress > .track {
+    -fx-background-color: #E8DDCC;
+    -fx-background-radius: 10;
+}
+
+.goal-progress > .bar,
+.reading-progress > .bar {
+    -fx-background-color: #963F2B;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+}
+
+/* Números do ano */
+.stat-card {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: #E5D5BD;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16;
+    -fx-pref-width: 140;
+}
+
+.stat-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.stat-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #76685B;
+}
+
+/* Gráfico */
+.pages-chart .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.pages-chart .chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.pages-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #EFE5D5;
+}
+
+.pages-chart .default-color0.chart-bar {
+    -fx-bar-fill: #963F2B;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.pages-chart .axis {
+    -fx-tick-label-fill: #76685B;
+}
+
+/* Livros concluídos */
+.year-book {
+    -fx-background-color: #F8F3E9;
+    -fx-background-radius: 12;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+    -fx-pref-width: 270;
+}
+
+.year-book:hover {
+    -fx-background-color: #F1E6D2;
+}
+
+.year-book-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.year-book-meta {
+    -fx-font-size: 11px;
+    -fx-text-fill: #76685B;
+}
+
+.year-book-rating {
+    -fx-font-size: 13px;
+    -fx-text-fill: #963F2B;
+}
+
+/* Botões */
+.secondary-button {
+    -fx-background-color: #FAF5EB;
+    -fx-border-color: #CBB18E;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 8 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #EFE5D5;
+}
+
+.primary-button {
+    -fx-background-color: #963F2B;
+    -fx-background-radius: 9;
+    -fx-padding: 9 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #7D3323;
+}
