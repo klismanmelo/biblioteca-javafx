@@ -260,3 +260,89 @@
     -fx-background-radius: 4;
     -fx-background-insets: 0;
 }
+
+/* =========================================
+   ALTERNÂNCIA CAPAS / TABELA
+   ========================================= */
+
+.view-switch {
+    -fx-background-color: #F1E6D2;
+    -fx-background-radius: 10;
+    -fx-padding: 3;
+    -fx-spacing: 2;
+}
+
+.view-switch-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-text-fill: #76685B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+
+.view-switch-button:selected {
+    -fx-background-color: #FFFDFA;
+    -fx-text-fill: #93412D;
+    -fx-effect: dropshadow(gaussian, rgba(48, 39, 34, 0.10), 6, 0, 0, 1);
+}
+
+/* =========================================
+   TABELA DE LIVROS
+   ========================================= */
+
+.books-table {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: #E5D5BD;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 4;
+    -fx-font-size: 13px;
+}
+
+.books-table .column-header-background {
+    -fx-background-color: #F1E6D2;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.books-table .column-header,
+.books-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.books-table .column-header .label {
+    -fx-text-fill: #93412D;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.books-table .table-row-cell {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: transparent transparent #F1E8D9 transparent;
+    -fx-cell-size: 38;
+    -fx-cursor: hand;
+}
+
+.books-table .table-row-cell:hover {
+    -fx-background-color: #FAF5EB;
+}
+
+.books-table .table-row-cell:selected {
+    -fx-background-color: #F1E6D2;
+}
+
+.books-table .table-row-cell .text {
+    -fx-fill: #302722;
+}
+
+.books-table .table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 0 10 0 10;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.books-table .placeholder .label {
+    -fx-text-fill: #76685B;
+}

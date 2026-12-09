@@ -5,7 +5,10 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -51,13 +54,31 @@
                           promptText="Status"
                           styleClass="filter-combo"
                           prefWidth="150"/>
+
+                <!-- Alterna entre capas (cards) e tabela -->
+                <HBox styleClass="view-switch">
+                    <fx:define>
+                        <ToggleGroup fx:id="viewModeGroup"/>
+                    </fx:define>
+                    <ToggleButton fx:id="cardsToggle"
+                                  text="Capas"
+                                  selected="true"
+                                  toggleGroup="$viewModeGroup"
+                                  styleClass="view-switch-button"/>
+                    <ToggleButton fx:id="tableToggle"
+                                  text="Tabela"
+                                  toggleGroup="$viewModeGroup"
+                                  styleClass="view-switch-button"/>
+                </HBox>
             </HBox>
         </VBox>
     </top>
 
     <!-- ================= LISTAGEM ================= -->
     <center>
-        <ScrollPane fitToWidth="true"
+        <StackPane>
+        <ScrollPane fx:id="cardsScroll"
+                    fitToWidth="true"
                     hbarPolicy="NEVER"
                     styleClass="library-scroll">
 
@@ -89,6 +110,13 @@
 
             </StackPane>
         </ScrollPane>
+
+        <!-- Visão em tabela: mesma lista observável dos cards -->
+        <TableView fx:id="booksTable"
+                   styleClass="books-table"
+                   visible="false"
+                   managed="false"/>
+        </StackPane>
     </center>
 
     <padding>

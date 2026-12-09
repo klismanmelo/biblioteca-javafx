@@ -13,12 +13,27 @@ import ifrs.computacao.biblioteca.service.ServiceFactory;
 import ifrs.computacao.biblioteca.util.CoverView;
 import ifrs.computacao.biblioteca.util.FxAsync;
 
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -30,6 +45,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 public class LibraryController implements NavigableController {
@@ -48,10 +65,17 @@ public class LibraryController implements NavigableController {
     }
 
     /**
-     * Todos os livros carregados do banco; os filtros trabalham em cima dessa
-     * lista.
+     * Todos os livros carregados do banco. Os cards e a tabela observam a
+     * mesma cadeia de listas: allBooks -> filteredBooks (busca/status) ->
+     * sortedBooks (ordenação da tabela).
      */
-    private List<Book> allBooks = new ArrayList<>();
+    private final ObservableList<Book> allBooks = FXCollections.observableArrayList();
+    private final FilteredList<Book> filteredBooks = new FilteredList<>(allBooks, book -> true);
+    private final SortedList<Book> sortedBooks = new SortedList<>(filteredBooks);
+
+    /** Verdadeiro enquanto a lista ainda está sendo lida do banco. */
+    private final BooleanProperty loading = new SimpleBooleanProperty(true);
+    private final BooleanProperty loadFailed = new SimpleBooleanProperty(false);
 
     /** Rótulo exibido no combo -> status real. */
     private final Map<String, BookStatus> statusByLabel = new LinkedHashMap<>();
@@ -66,15 +90,93 @@ public class LibraryController implements NavigableController {
     private TilePane booksContainer;
     @FXML
     private VBox emptyState;
+    @FXML
+    private ScrollPane cardsScroll;
+    @FXML
+    private TableView<Book> booksTable;
+    @FXML
+    private ToggleGroup viewModeGroup;
+    @FXML
+    private ToggleButton cardsToggle;
+    @FXML
+    private ToggleButton tableToggle;
 
     @FXML
     private void initialize() {
         setupStatusFilter();
+        setupTable();
+        setupBindings();
 
-        searchField.textProperty().addListener((obs, old, value) -> applyFilters());
-        statusFilter.valueProperty().addListener((obs, old, value) -> applyFilters());
+        // Os cards são redesenhados sempre que a lista filtrada/ordenada muda
+        sortedBooks.addListener((ListChangeListener<Book>) change -> renderBooks(sortedBooks));
 
         loadBooks();
+    }
+
+    /**
+     * Liga a interface às listas observáveis: filtro, contador, estado vazio e
+     * alternância entre capas e tabela.
+     */
+    private void setupBindings() {
+        // O filtro é recalculado sozinho quando a busca ou o status mudam
+        filteredBooks.predicateProperty().bind(Bindings.createObjectBinding(
+                this::buildPredicate, searchField.textProperty(), statusFilter.valueProperty()));
+
+        // Contador: "12 livros cadastrados" ou "3 de 12 livros" (recalculado quando as listas mudam)
+        totalBooksLabel.textProperty().bind(Bindings.createStringBinding(
+                this::countText, filteredBooks, allBooks, loading, loadFailed));
+
+        // Estado vazio aparece quando a busca não encontra nada
+        emptyState.visibleProperty().bind(Bindings.isEmpty(filteredBooks).and(loading.not()));
+        emptyState.managedProperty().bind(emptyState.visibleProperty());
+
+        // Capas ou tabela, conforme o botão selecionado
+        booksTable.visibleProperty().bind(tableToggle.selectedProperty());
+        booksTable.managedProperty().bind(booksTable.visibleProperty());
+        cardsScroll.visibleProperty().bind(tableToggle.selectedProperty().not());
+        cardsScroll.managedProperty().bind(cardsScroll.visibleProperty());
+
+        // Impede que o grupo fique sem nenhum botão selecionado
+        viewModeGroup.selectedToggleProperty().addListener((obs, old, selected) -> {
+            if (selected == null && old != null) {
+                old.setSelected(true);
+            }
+        });
+    }
+
+    private void setupTable() {
+        booksTable.getColumns().setAll(List.of(
+                column("Título", 260, Book::getTitle),
+                column("Autor(es)", 200, this::formatAuthors),
+                column("Status", 130, book -> statusLabel(book.getStatus())),
+                column("Páginas", 80, Book::getTotalPages),
+                column("Ano", 70, Book::getPublicationYear),
+                column("Avaliação", 100, book -> stars(book.getRating()))));
+
+        booksTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        booksTable.setPlaceholder(new Label("Nenhum livro encontrado."));
+
+        // Clicar no cabeçalho ordena; a SortedList segue a ordem da tabela
+        sortedBooks.comparatorProperty().bind(booksTable.comparatorProperty());
+        booksTable.setItems(sortedBooks);
+
+        // Duplo clique abre os detalhes do livro
+        booksTable.setRowFactory(table -> {
+            TableRow<Book> row = new TableRow<>();
+            row.setOnMouseClicked(e -> {
+                if (e.getClickCount() == 2 && !row.isEmpty()) {
+                    navigationController.navigateTo(Page.BOOK_DETAILS, row.getItem().getId());
+                }
+            });
+            return row;
+        });
+    }
+
+    private static <T> TableColumn<Book, T> column(String title, double width, Function<Book, T> value) {
+        TableColumn<Book, T> column = new TableColumn<>(title);
+        column.setPrefWidth(width);
+        column.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(value.apply(data.getValue())));
+        return column;
     }
 
     @Override
@@ -105,35 +207,31 @@ public class LibraryController implements NavigableController {
 
     /** Carrega os livros em segundo plano para não travar a tela. */
     private void loadBooks() {
-        totalBooksLabel.setText("Carregando livros...");
+        loading.set(true);
 
         FxAsync.run(() -> new Loaded(bookService.listBooks(), readingService.openReadingsByBook()),
                 loaded -> {
-                    allBooks = loaded.books();
                     openReadings = loaded.openReadings();
-                    applyFilters();
+                    allBooks.setAll(loaded.books());
+                    loading.set(false);
                 },
                 error -> {
-                    allBooks = new ArrayList<>();
-                    applyFilters();
-                    totalBooksLabel.setText("Não foi possível carregar os livros.");
+                    allBooks.clear();
+                    loadFailed.set(true);
+                    loading.set(false);
                 });
     }
 
-    private void applyFilters() {
+    /** Filtro atual: status escolhido no combo + texto da busca. */
+    private Predicate<Book> buildPredicate() {
         String query = searchField.getText() == null
                 ? ""
                 : searchField.getText().trim().toLowerCase();
 
         BookStatus selectedStatus = statusByLabel.get(statusFilter.getValue());
 
-        List<Book> filtered = allBooks.stream()
-                .filter(book -> selectedStatus == null || book.getStatus() == selectedStatus)
-                .filter(book -> query.isEmpty() || matches(book, query))
-                .collect(Collectors.toList());
-
-        renderBooks(filtered);
-        updateTotalLabel(filtered.size());
+        return book -> (selectedStatus == null || book.getStatus() == selectedStatus)
+                && (query.isEmpty() || matches(book, query));
     }
 
     private boolean matches(Book book, String query) {
@@ -160,9 +258,6 @@ public class LibraryController implements NavigableController {
             booksContainer.getChildren().add(createBookCard(book));
         }
 
-        boolean empty = books.isEmpty();
-        emptyState.setVisible(empty);
-        emptyState.setManaged(empty);
     }
 
     private VBox createBookCard(Book book) {
@@ -219,16 +314,21 @@ public class LibraryController implements NavigableController {
         return card;
     }
 
-    private void updateTotalLabel(int shown) {
+    private String countText() {
+        if (loading.get()) {
+            return "Carregando livros...";
+        }
+        if (loadFailed.get()) {
+            return "Não foi possível carregar os livros.";
+        }
+
+        int shown = filteredBooks.size();
         int total = allBooks.size();
 
         if (shown == total) {
-            totalBooksLabel.setText(total == 1
-                    ? "1 livro cadastrado"
-                    : total + " livros cadastrados");
-        } else {
-            totalBooksLabel.setText(shown + " de " + total + " livros");
+            return total == 1 ? "1 livro cadastrado" : total + " livros cadastrados";
         }
+        return shown + " de " + total + " livros";
     }
 
     // ---------------------------------------------------------------
@@ -275,6 +375,10 @@ public class LibraryController implements NavigableController {
         }
 
         return parts.isEmpty() ? "—" : String.join(" · ", parts);
+    }
+
+    private String stars(Integer rating) {
+        return rating == null || rating <= 0 ? "—" : "★".repeat(rating);
     }
 
     private String statusLabel(BookStatus status) {
