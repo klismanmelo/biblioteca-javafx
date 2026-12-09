@@ -22,6 +22,8 @@ public class SidebarController implements NavigableController {
     private Button bookLibraryButton;
     @FXML
     private Button yearButton;
+    @FXML
+    private Button authorsButton;
 
     private final Map<Page, Button> buttons = new EnumMap<>(Page.class);
 
@@ -31,6 +33,7 @@ public class SidebarController implements NavigableController {
         buttons.put(Page.BOOK_FORM, bookFormButton);
         buttons.put(Page.BOOK_LIBRARY, bookLibraryButton);
         buttons.put(Page.YEAR, yearButton);
+        buttons.put(Page.AUTHORS, authorsButton);
     }
 
     @Override
@@ -51,6 +54,11 @@ public class SidebarController implements NavigableController {
     @FXML
     private void onYearClick() {
         navigationController.navigateTo(Page.YEAR);
+    }
+
+    @FXML
+    private void onAuthorsClick() {
+        navigationController.navigateTo(Page.AUTHORS);
     }
 
     @FXML

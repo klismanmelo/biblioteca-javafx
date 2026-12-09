@@ -1,0 +1,209 @@
+/* =========================================
+   TELA DE AUTORES (mesma paleta da biblioteca)
+   ========================================= */
+
+.authors-root {
+    -fx-background-color: #F8F3E9;
+    -fx-font-family: "Arial";
+}
+
+.authors-header {
+    -fx-padding: 0 0 24 0;
+}
+
+.authors-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #93412D;
+}
+
+.authors-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.authors-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #76685B;
+}
+
+.authors-list-panel {
+    -fx-padding: 0 24 0 0;
+}
+
+/* ---------- Busca ---------- */
+
+.search-field {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: #E5D5BD;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 11 16 11 16;
+    -fx-font-size: 13px;
+    -fx-text-fill: #302722;
+    -fx-prompt-text-fill: #A18D75;
+}
+
+.search-field:focused {
+    -fx-border-color: #93412D;
+}
+
+/* ---------- Lista ---------- */
+
+.authors-list {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: #E5D5BD;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 4;
+}
+
+.authors-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 10 14 10 14;
+    -fx-border-color: transparent transparent #F1E8D9 transparent;
+    -fx-cursor: hand;
+}
+
+.authors-list .list-cell:filled:hover {
+    -fx-background-color: #FAF5EB;
+}
+
+.authors-list .list-cell:filled:selected {
+    -fx-background-color: #F1E6D2;
+    -fx-background-radius: 8;
+}
+
+.author-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+}
+
+.author-meta {
+    -fx-font-size: 12px;
+    -fx-text-fill: #76685B;
+}
+
+.author-count {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #93412D;
+    -fx-background-color: #F1E6D2;
+    -fx-background-radius: 20;
+    -fx-padding: 3 10 3 10;
+}
+
+/* ---------- Formulário ---------- */
+
+.author-form {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: #E5D5BD;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(48, 39, 34, 0.07), 15, 0, 0, 5);
+}
+
+.form-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #302722;
+    -fx-padding: 0 0 6 0;
+}
+
+.field-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #93412D;
+}
+
+.field-counter {
+    -fx-font-size: 10px;
+    -fx-text-fill: #A18D75;
+}
+
+.form-field {
+    -fx-background-color: #FAF5EB;
+    -fx-border-color: #E5D5BD;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-text-fill: #302722;
+    -fx-prompt-text-fill: #A18D75;
+}
+
+.form-field:focused {
+    -fx-border-color: #93412D;
+}
+
+.text-area.form-field .content {
+    -fx-background-color: #FAF5EB;
+}
+
+.author-books {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-text-fill: #76685B;
+}
+
+.form-error {
+    -fx-background-color: #F8E1DA;
+    -fx-background-radius: 8;
+    -fx-text-fill: #7C3524;
+    -fx-font-size: 12px;
+    -fx-padding: 10;
+}
+
+/* ---------- Botões ---------- */
+
+.primary-button {
+    -fx-background-color: #93412D;
+    -fx-text-fill: #FFFDFA;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #7C3524;
+}
+
+.secondary-button {
+    -fx-background-color: #FFFDFA;
+    -fx-border-color: #E5D5BD;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #302722;
+    -fx-font-size: 13px;
+    -fx-padding: 10 16 10 16;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #F1E8D9;
+}
+
+.danger-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #93412D;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 6 10 6;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-underline: true;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
