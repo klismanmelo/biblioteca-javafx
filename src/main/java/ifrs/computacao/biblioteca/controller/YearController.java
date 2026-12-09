@@ -10,6 +10,7 @@ import ifrs.computacao.biblioteca.service.ServiceFactory;
 import ifrs.computacao.biblioteca.service.YearService;
 import ifrs.computacao.biblioteca.util.CoverView;
 import ifrs.computacao.biblioteca.util.FxAsync;
+import ifrs.computacao.biblioteca.util.Toast;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -228,7 +229,10 @@ public class YearController implements NavigableController {
         dialog.show(() -> {
             yearService.setGoal(year, goal.getText());
             return null;
-        }, () -> loadYear(year));
+        }, () -> {
+            loadYear(year);
+            Toast.success(yearCombo.getScene().getWindow(), "Meta de " + year + " salva.");
+        });
     }
 
     private static String format(int value) {

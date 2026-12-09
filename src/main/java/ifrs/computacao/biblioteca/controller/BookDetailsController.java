@@ -17,6 +17,7 @@ import ifrs.computacao.biblioteca.service.BookService;
 import ifrs.computacao.biblioteca.service.ServiceFactory;
 import ifrs.computacao.biblioteca.util.CoverView;
 import ifrs.computacao.biblioteca.util.FxAsync;
+import ifrs.computacao.biblioteca.util.Toast;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -617,7 +618,7 @@ public class BookDetailsController implements NavigableController {
             delete.getStyleClass().add("link-button");
             delete.setOnAction(e -> {
                 if (confirm("Excluir anotação", "Excluir esta anotação?", "Essa ação não pode ser desfeita.")) {
-                    runAndReload(() -> journalService.deleteNote(note.getId()));
+                    runAndReload(() -> journalService.deleteNote(note.getId()), "Anotação excluída.");
                 }
             });
 
@@ -673,7 +674,8 @@ public class BookDetailsController implements NavigableController {
 
             Button fav = new Button(quote.isFavorite() ? "☆ Desmarcar favorita" : "★ Favoritar");
             fav.getStyleClass().add("quote-action");
-            fav.setOnAction(e -> runAndReload(() -> journalService.toggleFavorite(quote.getId())));
+            fav.setOnAction(e -> runAndReload(() -> journalService.toggleFavorite(quote.getId()),
+                    quote.isFavorite() ? "Citação desmarcada como favorita." : "Citação marcada como favorita."));
 
             Button edit = new Button("Editar");
             edit.getStyleClass().add("quote-action");
@@ -683,7 +685,7 @@ public class BookDetailsController implements NavigableController {
             delete.getStyleClass().add("quote-action");
             delete.setOnAction(e -> {
                 if (confirm("Excluir citação", "Excluir esta citação?", "Essa ação não pode ser desfeita.")) {
-                    runAndReload(() -> journalService.deleteQuote(quote.getId()));
+                    runAndReload(() -> journalService.deleteQuote(quote.getId()), "Citação excluída.");
                 }
             });
 
@@ -737,7 +739,7 @@ public class BookDetailsController implements NavigableController {
 
         Long noteId = note == null ? null : note.getId();
         dialog.show(() -> journalService.saveNote(noteId, bookId, page.getText(), title.getText(), text.getText()),
-                this::loadBook);
+                reloadWith(noteId == null ? "Anotação adicionada." : "Anotação atualizada."));
     }
 
     private void openQuoteDialog(Quote quote) {
@@ -757,14 +759,22 @@ public class BookDetailsController implements NavigableController {
 
         Long quoteId = quote == null ? null : quote.getId();
         dialog.show(() -> journalService.saveQuote(quoteId, bookId, page.getText(), text.getText(),
-                favorite.isSelected()), this::loadBook);
+                favorite.isSelected()), reloadWith(quoteId == null ? "Citação adicionada." : "Citação atualizada."));
     }
 
-    private void runAndReload(Runnable action) {
+    private void runAndReload(Runnable action, String successMessage) {
         FxAsync.run(() -> {
             action.run();
             return null;
-        }, ignored -> loadBook(), this::showError);
+        }, ignored -> reloadWith(successMessage).run(), this::showError);
+    }
+
+    /** Recarrega a tela e mostra um aviso de sucesso. */
+    private Runnable reloadWith(String successMessage) {
+        return () -> {
+            loadBook();
+            Toast.success(window(), successMessage);
+        };
     }
 
     // ---------------------------------------------------------------
@@ -785,11 +795,11 @@ public class BookDetailsController implements NavigableController {
     }
 
     private void openStartDialog() {
-        ReadingDialogs.start(window(), currentBook, this::loadBook);
+        ReadingDialogs.start(window(), currentBook, reloadWith("Leitura iniciada. Boa leitura!"));
     }
 
     private void openPageDialog() {
-        ReadingDialogs.markPage(window(), currentBook, openReading, this::loadBook);
+        ReadingDialogs.markPage(window(), currentBook, openReading, reloadWith("Marcador salvo."));
     }
 
     private void togglePause() {
@@ -802,17 +812,17 @@ public class BookDetailsController implements NavigableController {
                 readingService.pause(r.getId());
             }
             return null;
-        }, ignored -> loadBook(), error -> showError(error));
+        }, ignored -> reloadWith(paused ? "Leitura retomada." : "Leitura pausada.").run(), this::showError);
     }
 
     private void openFinishDialog() {
         if (openReading != null) {
-            ReadingDialogs.finish(window(), openReading, this::loadBook);
+            ReadingDialogs.finish(window(), openReading, reloadWith("Leitura concluída. Parabéns!"));
         }
     }
 
     private void openAbandonDialog() {
-        ReadingDialogs.abandon(window(), openReading, this::loadBook);
+        ReadingDialogs.abandon(window(), openReading, reloadWith("Leitura encerrada."));
     }
 
     private void confirmDeleteLog(ReadingLog log) {
@@ -821,7 +831,7 @@ public class BookDetailsController implements NavigableController {
             FxAsync.run(() -> {
                 readingService.deleteLog(log.getId());
                 return null;
-            }, ignored -> loadBook(), this::showError);
+            }, ignored -> reloadWith("Registro apagado.").run(), this::showError);
         }
     }
 
@@ -832,7 +842,7 @@ public class BookDetailsController implements NavigableController {
             FxAsync.run(() -> {
                 readingService.deleteReading(r.getId());
                 return null;
-            }, ignored -> loadBook(), this::showError);
+            }, ignored -> reloadWith("Leitura excluída.").run(), this::showError);
         }
     }
 
@@ -889,7 +899,11 @@ public class BookDetailsController implements NavigableController {
         FxAsync.run(() -> {
             bookService.deleteBook(bookId);
             return null;
-        }, ignored -> navigationController.navigateTo(Page.BOOK_LIBRARY), error -> {
+        }, ignored -> {
+            Window owner = window();
+            navigationController.navigateTo(Page.BOOK_LIBRARY);
+            Toast.success(owner, "Livro excluído da biblioteca.");
+        }, error -> {
             editBookButton.setDisable(false);
             deleteBookButton.setDisable(false);
             Alert alert = new Alert(Alert.AlertType.ERROR);

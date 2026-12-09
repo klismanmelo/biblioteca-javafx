@@ -15,6 +15,7 @@ import ifrs.computacao.biblioteca.service.YearService;
 import ifrs.computacao.biblioteca.service.YearService.YearSummary;
 import ifrs.computacao.biblioteca.util.CoverView;
 import ifrs.computacao.biblioteca.util.FxAsync;
+import ifrs.computacao.biblioteca.util.Toast;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -193,7 +194,10 @@ public class WelcomeController implements NavigableController {
             if (paused) {
                 resume(reading);
             } else {
-                ReadingDialogs.markPage(window(), book, reading, this::load);
+                ReadingDialogs.markPage(window(), book, reading, () -> {
+                    load();
+                    Toast.success(window(), "Marcador salvo.");
+                });
             }
         });
 

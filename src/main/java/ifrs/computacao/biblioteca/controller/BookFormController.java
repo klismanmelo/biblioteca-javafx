@@ -15,6 +15,7 @@ import ifrs.computacao.biblioteca.service.ValidationException;
 import ifrs.computacao.biblioteca.util.CoverStorage;
 import ifrs.computacao.biblioteca.util.CoverView;
 import ifrs.computacao.biblioteca.util.FxAsync;
+import ifrs.computacao.biblioteca.util.Toast;
 
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -554,7 +555,11 @@ public class BookFormController implements NavigableController {
             }
         }, saved -> {
             setFormDisabled(false);
+            javafx.stage.Window window = saveButton.getScene().getWindow();
             navigationController.navigateTo(Page.BOOK_DETAILS, saved.getId());
+            Toast.success(window, bookId == null
+                    ? "Livro cadastrado com sucesso."
+                    : "Alterações do livro salvas.");
         }, error -> {
             setFormDisabled(false);
             if (error instanceof ValidationException validation) {
