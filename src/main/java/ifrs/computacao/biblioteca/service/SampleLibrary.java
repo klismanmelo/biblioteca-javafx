@@ -20,8 +20,8 @@ import java.util.stream.Collectors;
 
 /**
  * Livros de exemplo (fantasia, filosofia e romance), cadastrados uma única
- * vez com a capa baixada da Open Library. Provisório: serve para popular a
- * biblioteca enquanto o app é desenvolvido.
+ * vez com a capa baixada da Open Library, para que a biblioteca já abra com
+ * conteúdo na primeira execução.
  *
  * <p>Um livro só entra se a capa for baixada; se faltar internet, a
  * importação tenta de novo na próxima vez que o app abrir. Depois que todos

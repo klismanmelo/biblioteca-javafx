@@ -37,3 +37,8 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Dados locais da aplicação (gerados ao executar) ###
+*.db
+*.db-journal
+covers/

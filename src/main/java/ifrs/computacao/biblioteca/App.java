@@ -28,7 +28,7 @@ public class App extends Application {
         warmUp.setDaemon(true);
         warmUp.start();
 
-        // Livros de exemplo com capa (provisório; roda uma única vez).
+        // Livros de exemplo com capa para a demonstração (roda uma única vez).
         // Usa a mesma fila do banco, então a biblioteca espera a importação.
         FxAsync.run(() -> new SampleLibrary(ServiceFactory.createBookService()).importIfNeeded(),
                 imported -> {

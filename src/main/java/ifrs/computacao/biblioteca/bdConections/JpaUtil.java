@@ -41,7 +41,7 @@ public final class JpaUtil {
             em.close();
         }
 
-        // Garante os autores iniciais (provisório)
+        // Garante os autores sugeridos no primeiro uso
         ServiceFactory.createAuthorService().seedInitialAuthors();
     }
 }
